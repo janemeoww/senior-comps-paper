@@ -1,0 +1,2445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>date night</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;1,6..96,400;1,6..96,700&family=Spectral:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=La+Belle+Aurore&display=swap" rel="stylesheet"/>
+<style>
+/* RESET */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* PALETTE */
+:root {
+  --cream: #f3e9d6;
+  --warm-white: #fdf7ef;
+  --blush: #e8cfc2;
+  --petal: #d4a898;
+  --espresso: #2c1a12;
+  --cherry: #8b2635;
+  --cherry-muted: #a8404f;
+  --dusty: #c9b5aa;
+  --faded: #9a8070;
+  --gold: #c4974a;
+  --tape: rgba(196,151,74,0.26);
+  --shadow-sm: 0 2px 14px rgba(44,26,18,0.09), 0 1px 3px rgba(44,26,18,0.06);
+  --shadow-md: 0 8px 36px rgba(44,26,18,0.14), 0 2px 8px rgba(44,26,18,0.07);
+  --shadow-lg: 0 24px 64px rgba(44,26,18,0.22), 0 4px 16px rgba(44,26,18,0.1);
+}
+
+/* BASE */
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--espresso);
+  font-family: 'Spectral', serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Paper grain */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.038'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.6;
+  mix-blend-mode: multiply;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at -5% -5%, rgba(196,151,74,0.07) 0%, transparent 48%),
+    radial-gradient(ellipse at 105% 105%, rgba(139,38,53,0.05) 0%, transparent 48%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* COVER */
+#cover {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--espresso);
+  transition: opacity 0.65s ease, visibility 0.65s ease;
+  overflow: hidden;
+}
+
+#cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 70%, rgba(139,38,53,0.38) 0%, transparent 50%),
+    radial-gradient(ellipse at 85% 15%, rgba(196,151,74,0.08) 0%, transparent 44%);
+}
+
+/* Corner labels */
+.cover-corner {
+  position: absolute;
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.44rem;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: rgba(196,151,74,0.28);
+  white-space: nowrap;
+}
+.cover-corner.tl { top: 28px; left: 32px; }
+.cover-corner.tr { top: 28px; right: 32px; }
+.cover-corner.bl { bottom: 28px; left: 32px; }
+.cover-corner.br { bottom: 28px; right: 32px; }
+
+/* BIRD ANIMATION */
+.cover-bird-outer {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 36px;
+  opacity: 0;
+  animation: birdFlyIn 1.2s cubic-bezier(0.22, 0.61, 0.36, 1) 0.1s forwards;
+}
+
+.cover-bird-inner {
+  /* bob starts after fly-in settles */
+  animation: birdBob 3.2s ease-in-out 1.5s infinite;
+}
+
+@keyframes birdFlyIn {
+  0%   { opacity: 0; transform: translateX(75vw) translateY(-25px); }
+  55%  { opacity: 1; transform: translateX(-10px) translateY(0px); }
+  72%  { transform: translateX(6px) translateY(-3px); }
+  85%  { transform: translateX(-3px) translateY(0px); }
+  100% { opacity: 1; transform: translateX(0) translateY(0); }
+}
+
+@keyframes birdBob {
+  0%, 100% { transform: translateY(0px); }
+  45%       { transform: translateY(-7px); }
+}
+
+/* Wing flap — rotates around the wing root */
+.bird-wing {
+  transform-origin: 70px 23px;
+  animation: wingBeat 0.44s ease-in-out 1.2s infinite alternate;
+}
+
+/* Fast flap during flight, slower once settled */
+@keyframes wingBeat {
+  from { transform: rotate(-22deg); }
+  to   { transform: rotate(16deg); }
+}
+
+/* COVER INNER */
+.cover-inner {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 0 40px 48px;
+  max-width: 580px;
+}
+
+.cover-issue {
+  font-family: 'La Belle Aurore', cursive;
+  font-size: 1.55rem;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: rgba(212,168,152,0.72);
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: fadeUp 0.6s 0.85s ease forwards;
+}
+
+.cover-headline {
+  font-family: 'Bodoni Moda', serif;
+  font-style: italic;
+  font-size: clamp(4.5rem, 15vw, 8.5rem);
+  color: var(--cream);
+  line-height: 0.86;
+  letter-spacing: -0.03em;
+  opacity: 0;
+  animation: fadeUp 0.75s 1.0s ease forwards;
+}
+
+.cover-headline .accent-word {
+  display: block;
+  color: var(--petal);
+}
+
+.cover-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 28px auto;
+  width: 180px;
+  opacity: 0;
+  animation: fadeUp 0.6s 1.15s ease forwards;
+}
+.cover-divider-line { flex: 1; height: 1px; background: rgba(212,168,152,0.25); }
+.cover-divider-dot { color: var(--petal); font-size: 0.42rem; }
+
+.cover-sub {
+  font-family: 'Spectral', serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: rgba(243,233,214,0.34);
+  letter-spacing: 0.04em;
+  line-height: 1.7;
+  margin-bottom: 36px;
+  opacity: 0;
+  animation: fadeUp 0.6s 1.3s ease forwards;
+}
+
+.enter-btn {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  color: var(--cream);
+  background: transparent;
+  border: 1px solid rgba(243,233,214,0.2);
+  padding: 14px 50px;
+  cursor: pointer;
+  transition: background 0.32s, border-color 0.32s, letter-spacing 0.32s;
+  opacity: 0;
+  animation: fadeUp 0.6s 1.5s ease forwards;
+}
+
+.enter-btn:hover {
+  background: var(--cherry);
+  border-color: var(--cherry);
+  letter-spacing: 0.54em;
+}
+
+#cover.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* APP */
+#app {
+  opacity: 0;
+  transition: opacity 0.8s ease 0.2s;
+  min-height: 100vh;
+  padding-bottom: 120px;
+  position: relative;
+  z-index: 1;
+}
+
+#app.visible { opacity: 1; }
+
+/* HEADER */
+.app-header {
+  padding: 24px 44px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 20px;
+  border-bottom: 1px solid rgba(44,26,18,0.07);
+}
+
+.app-logo {
+  font-family: 'Bodoni Moda', serif;
+  font-style: italic;
+  font-size: 1.22rem;
+  color: var(--espresso);
+  letter-spacing: -0.02em;
+}
+
+.header-center {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.44rem;
+  letter-spacing: 0.54em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.55;
+}
+
+.header-right {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.46rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--faded);
+  text-align: right;
+}
+
+/* SEARCH */
+.search-wrap {
+  max-width: 760px;
+  margin: 64px auto 0;
+  padding: 0 44px;
+}
+
+.search-label {
+  font-family: 'Bodoni Moda', serif;
+  font-style: italic;
+  font-size: clamp(2.1rem, 5.2vw, 3.3rem);
+  color: var(--espresso);
+  display: block;
+  margin-bottom: 18px;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.search-bar-wrap {
+  position: relative;
+  margin-bottom: 30px;
+}
+
+.search-bar {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px solid var(--espresso);
+  padding: 12px 76px 12px 0;
+  font-family: 'Spectral', serif;
+  font-size: 1.28rem;
+  color: var(--espresso);
+  outline: none;
+  transition: border-color 0.25s;
+  resize: none;
+  line-height: 1.55;
+}
+
+.search-bar::placeholder { color: var(--dusty); font-style: italic; }
+.search-bar:focus { border-color: var(--cherry); }
+
+.search-go {
+  position: absolute;
+  right: 0;
+  bottom: 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--cherry);
+  transition: letter-spacing 0.25s;
+  padding: 4px 0;
+}
+
+.search-go:hover { letter-spacing: 0.42em; }
+.search-go:disabled { opacity: 0.35; cursor: not-allowed; }
+
+/* MOOD TAGS */
+.moods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 26px;
+}
+
+.mood-tag {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  padding: 7px 16px;
+  border: 1px solid var(--dusty);
+  background: transparent;
+  color: var(--faded);
+  cursor: pointer;
+  transition: all 0.22s;
+}
+
+.mood-tag:nth-child(4n+1) { border-radius: 0 8px 0 8px; }
+.mood-tag:nth-child(4n+2) { border-radius: 8px 0 8px 0; }
+.mood-tag:nth-child(4n+3) { border-radius: 0; }
+.mood-tag:nth-child(4n)   { border-radius: 6px; }
+
+.mood-tag:hover { border-color: var(--cherry-muted); color: var(--cherry-muted); background: rgba(139,38,53,0.04); }
+.mood-tag.on { background: var(--espresso); border-color: var(--espresso); color: var(--cream); }
+
+/* LOCATION */
+.loc-strip {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
+.loc-label {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.5rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--faded);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.loc-field {
+  flex: 1;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--dusty);
+  padding: 6px 0;
+  font-family: 'Spectral', serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--espresso);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.loc-field:focus { border-color: var(--cherry); }
+
+.gps-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.52rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--faded);
+  transition: color 0.2s;
+  white-space: nowrap;
+  padding: 0;
+}
+
+.gps-btn:hover { color: var(--espresso); }
+
+.err-msg {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.6rem;
+  color: var(--cherry);
+  margin-top: 10px;
+  display: none;
+  letter-spacing: 0.07em;
+}
+
+.err-msg.show { display: block; }
+
+/* LOADING */
+.loading-strip { display: none; text-align: center; padding: 72px 0; }
+.loading-strip.show { display: block; }
+
+.loading-text {
+  font-family: 'Spectral', serif;
+  font-style: italic;
+  font-size: 1.4rem;
+  color: var(--faded);
+  animation: breathe 2s ease-in-out infinite;
+  display: block;
+  margin-bottom: 18px;
+}
+
+.loading-dots { display: inline-flex; gap: 7px; }
+
+.loading-dot {
+  width: 4px;
+  height: 4px;
+  background: var(--petal);
+  border-radius: 50%;
+  animation: dotPulse 1.4s ease-in-out infinite;
+}
+
+.loading-dot:nth-child(2) { animation-delay: 0.2s; }
+.loading-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes breathe { 0%,100%{opacity:1} 50%{opacity:0.3} }
+@keyframes dotPulse {
+  0%,80%,100% { opacity: 0.2; transform: scale(0.75); }
+  40%         { opacity: 1;   transform: scale(1); }
+}
+
+/* RESULTS */
+.results-wrap {
+  max-width: 1040px;
+  margin: 60px auto 0;
+  padding: 0 44px;
+  display: none;
+}
+
+.results-wrap.show { display: block; }
+
+.results-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(44,26,18,0.09);
+  position: relative;
+}
+
+.results-head::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 50px;
+  height: 2px;
+  background: var(--cherry);
+}
+
+.results-title {
+  font-family: 'Bodoni Moda', serif;
+  font-style: italic;
+  font-size: 1.9rem;
+  color: var(--espresso);
+  letter-spacing: -0.02em;
+}
+
+.results-count {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--faded);
+}
+
+/* PLACE CARDS */
+.places-grid {
+  columns: 2;
+  column-gap: 28px;
+}
+
+@media (max-width: 660px) { .places-grid { columns: 1; } }
+
+.place-card {
+  background: var(--warm-white);
+  border: 1px solid rgba(44,26,18,0.08);
+  overflow: visible;
+  cursor: pointer;
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+  position: relative;
+  animation: cardIn 0.45s ease both;
+  break-inside: avoid;
+  margin-bottom: 28px;
+  display: block;
+}
+
+.place-card:nth-child(odd)  { transform: rotate(-0.35deg); }
+.place-card:nth-child(even) { transform: rotate(0.22deg); }
+
+.place-card:hover {
+  transform: rotate(0deg) translateY(-5px) !important;
+  box-shadow: var(--shadow-md);
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(22px) rotate(0.4deg); }
+  to   { opacity: 1; }
+}
+
+.place-card.selected::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  right: 20px;
+  width: 40px;
+  height: 15px;
+  background: var(--tape);
+  transform: rotate(-2deg);
+  border-radius: 2px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.place-card.selected {
+  border-color: rgba(139,38,53,0.22);
+  box-shadow: inset 4px 0 0 var(--cherry), var(--shadow-sm);
+}
+
+.card-overflow-clip { overflow: hidden; }
+
+.card-img {
+  width: 100%;
+  background: var(--blush);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.place-card:nth-child(5n+1) .card-img { height: 196px; }
+.place-card:nth-child(5n+2) .card-img { height: 152px; }
+.place-card:nth-child(5n+3) .card-img { height: 178px; }
+.place-card:nth-child(5n+4) .card-img { height: 163px; }
+.place-card:nth-child(5n+5) .card-img { height: 190px; }
+
+.card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.78) brightness(0.95) sepia(0.1);
+  transition: transform 0.55s ease;
+  display: block;
+}
+
+.place-card:hover .card-img img { transform: scale(1.05); }
+
+.card-img-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(148deg, var(--blush) 0%, var(--petal) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Bodoni Moda', serif;
+  font-style: italic;
+  font-size: 2rem;
+  color: rgba(255,255,255,0.3);
+}
+
+.select-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(139,38,53,0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.22s;
+}
+
+.place-card.selected .select-overlay { opacity: 1; }
+
+.select-check {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: white;
+}
+
+.card-body { padding: 18px 20px 16px; }
+
+.card-num {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.47rem;
+  letter-spacing: 0.42em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  opacity: 0.8;
+}
+
+.card-name {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 1.1rem;
+  color: var(--espresso);
+  line-height: 1.2;
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+}
+
+.card-meta {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.card-rating {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.57rem;
+  color: var(--gold);
+  letter-spacing: 0.03em;
+}
+
+.card-price {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.54rem;
+  color: var(--faded);
+  border: 1px solid var(--dusty);
+  padding: 2px 8px;
+  letter-spacing: 0.04em;
+}
+
+.card-addr {
+  font-family: 'Spectral', serif;
+  font-size: 0.87rem;
+  color: var(--faded);
+  font-style: italic;
+  margin-bottom: 12px;
+  line-height: 1.45;
+}
+
+.card-site {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.54rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cherry-muted);
+  text-decoration: none;
+  display: inline-block;
+  margin-bottom: 12px;
+  transition: letter-spacing 0.22s;
+  border-bottom: 1px solid rgba(168,64,79,0.22);
+  padding-bottom: 1px;
+}
+
+.card-site:hover { letter-spacing: 0.2em; }
+
+.card-divider {
+  height: 1px;
+  background: rgba(44,26,18,0.07);
+  margin: 10px 0;
+}
+
+.card-add-btn {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  background: none;
+  border: none;
+  color: var(--faded);
+  padding: 6px 0;
+  cursor: pointer;
+  transition: color 0.22s, letter-spacing 0.22s;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+}
+
+.card-add-btn::before {
+  content: '';
+  display: block;
+  width: 18px;
+  height: 1px;
+  background: var(--dusty);
+  flex-shrink: 0;
+  transition: width 0.22s, background 0.22s;
+}
+
+.card-add-btn:hover { color: var(--espresso); letter-spacing: 0.28em; }
+.card-add-btn:hover::before { width: 28px; background: var(--espresso); }
+.place-card.selected .card-add-btn { color: var(--cherry); letter-spacing: 0.28em; }
+.place-card.selected .card-add-btn::before { background: var(--cherry); width: 28px; }
+
+/* LOAD MORE */
+.load-more-wrap { text-align: center; margin-top: 4px; margin-bottom: 24px; display: none; }
+.load-more-wrap.show { display: block; }
+
+.load-more-btn {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.57rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  background: transparent;
+  border: 1px solid rgba(44,26,18,0.18);
+  color: var(--faded);
+  padding: 13px 48px;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+.load-more-btn:hover { background: var(--espresso); border-color: var(--espresso); color: var(--cream); }
+.load-more-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+/* FLOATING BAR */
+.floating-bar {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%) translateY(24px);
+  z-index: 150;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+}
+
+.floating-bar.show { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+
+.floating-bar-inner {
+  background: var(--espresso);
+  color: var(--cream);
+  padding: 13px 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  box-shadow: var(--shadow-lg);
+  border-top: 2px solid var(--cherry);
+}
+
+.floating-count {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.57rem;
+  letter-spacing: 0.18em;
+  color: var(--petal);
+}
+
+.floating-make-btn {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  background: var(--cherry);
+  border: none;
+  color: white;
+  padding: 9px 22px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.floating-make-btn:hover { background: var(--cherry-muted); }
+
+/* DATE BUILDER — LOVE LETTER PAPER */
+.date-builder {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  transform: translateY(100%);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  max-height: 90vh;
+  overflow-y: auto;
+  /* Subtle drop shadow on top edge */
+  filter: drop-shadow(0 -8px 32px rgba(44,26,18,0.18));
+}
+
+.date-builder.open { transform: translateY(0); }
+
+/* Cream paper torn top edge */
+.builder-torn-edge {
+  height: 14px;
+  background: var(--warm-white);
+  -webkit-mask:
+    linear-gradient(135deg, transparent 33.33%, #fff 33.33%) 0 0 / 14px 14px,
+    linear-gradient(-135deg, transparent 33.33%, #fff 33.33%) 7px 0 / 14px 14px;
+  mask:
+    linear-gradient(135deg, transparent 33.33%, #fff 33.33%) 0 0 / 14px 14px,
+    linear-gradient(-135deg, transparent 33.33%, #fff 33.33%) 7px 0 / 14px 14px;
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+}
+
+.builder-inner {
+  background: var(--warm-white);
+  color: var(--espresso);
+  padding: 20px 44px 56px;
+  max-width: 860px;
+  margin: 0 auto;
+  position: relative;
+
+  /* Ruled letter paper lines */
+  background-image: repeating-linear-gradient(
+    transparent 0px,
+    transparent 35px,
+    rgba(44,26,18,0.055) 35px,
+    rgba(44,26,18,0.055) 36px
+  );
+  background-size: 100% 36px;
+}
+
+/* Left margin pink line */
+.builder-inner::after {
+  content: '';
+  position: absolute;
+  left: 76px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(196,151,74,0.18);
+  pointer-events: none;
+}
+
+.builder-drag {
+  width: 30px;
+  height: 3px;
+  background: rgba(44,26,18,0.12);
+  margin: 0 auto 24px;
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+.builder-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(44,26,18,0.08);
+}
+
+.builder-eyebrow {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.46rem;
+  letter-spacing: 0.48em;
+  text-transform: uppercase;
+  color: var(--faded);
+  margin-bottom: 5px;
+}
+
+.builder-title {
+  font-family: 'Bodoni Moda', serif;
+  font-style: italic;
+  font-size: 1.8rem;
+  color: var(--espresso);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.builder-close {
+  background: rgba(44,26,18,0.05);
+  border: 1px solid rgba(44,26,18,0.1);
+  color: var(--espresso);
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.78rem;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+.builder-close:hover { background: rgba(44,26,18,0.1); }
+
+/* LETTER ADDRESS (To / From) */
+.letter-address-section {
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(44,26,18,0.07);
+}
+
+.letter-address-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.letter-address-label {
+  font-family: 'Spectral', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--espresso);
+  width: 58px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.letter-address-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(44,26,18,0.16);
+  padding: 6px 0;
+  font-family: 'La Belle Aurore', cursive;
+  font-size: 1.55rem;
+  color: var(--espresso);
+  outline: none;
+  transition: border-color 0.2s;
+  line-height: 1.2;
+}
+
+.letter-address-input:focus { border-color: var(--cherry); }
+
+/* SELECTED PILLS */
+.selected-places {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+  min-height: 28px;
+}
+
+.place-pill {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.06em;
+  background: rgba(44,26,18,0.06);
+  border: 1px solid rgba(44,26,18,0.13);
+  color: var(--espresso);
+  padding: 6px 12px 6px 11px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  animation: pillIn 0.25s ease;
+}
+
+@keyframes pillIn {
+  from { opacity: 0; transform: scale(0.84); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.pill-remove {
+  background: none;
+  border: none;
+  color: var(--dusty);
+  cursor: pointer;
+  font-size: 0.85rem;
+  line-height: 1;
+  padding: 0;
+  transition: color 0.15s;
+}
+
+.pill-remove:hover { color: var(--cherry); }
+
+/* LETTER BODY FIELDS */
+.builder-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 32px;
+  margin-bottom: 20px;
+}
+
+.builder-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 20px;
+}
+
+.builder-field label {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.46rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--faded);
+}
+
+/* All inputs: underline only — like writing on a ruled line */
+.builder-input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(44,26,18,0.16);
+  border-radius: 0;
+  padding: 8px 0;
+  font-family: 'Spectral', serif;
+  font-size: 1.05rem;
+  color: var(--espresso);
+  outline: none;
+  transition: border-color 0.2s;
+  width: 100%;
+}
+
+.builder-input::placeholder { color: var(--dusty); font-style: italic; }
+.builder-input:focus { border-bottom-color: var(--cherry); }
+
+textarea.builder-input {
+  resize: none;
+  line-height: 1.7;
+  /* Align textarea text to the ruled paper lines */
+  padding-top: 6px;
+}
+
+.full-col { grid-column: 1 / -1; }
+
+/* OUTFIT TAGS (light theme) */
+.outfit-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.outfit-tag {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.5rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border: 1px solid rgba(44,26,18,0.14);
+  background: transparent;
+  color: var(--faded);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.outfit-tag:hover { background: rgba(44,26,18,0.05); border-color: var(--espresso); color: var(--espresso); }
+.outfit-tag.on { background: var(--espresso); border-color: var(--espresso); color: var(--cream); }
+
+.save-card-btn {
+  width: 100%;
+  padding: 15px;
+  background: var(--cherry);
+  border: none;
+  font-family: 'Bodoni Moda', serif;
+  font-style: italic;
+  font-size: 1.18rem;
+  color: var(--cream);
+  cursor: pointer;
+  transition: background 0.22s;
+  margin-top: 4px;
+}
+
+.save-card-btn:hover { background: var(--cherry-muted); }
+
+/* SAVED CARDS */
+.saved-section {
+  max-width: 1040px;
+  margin: 72px auto 0;
+  padding: 0 44px;
+  display: none;
+}
+
+.saved-section.show { display: block; }
+
+.saved-head {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 34px;
+}
+
+.saved-title {
+  font-family: 'Bodoni Moda', serif;
+  font-style: italic;
+  font-size: 1.52rem;
+  color: var(--espresso);
+  white-space: nowrap;
+  letter-spacing: -0.02em;
+}
+
+.saved-rule { flex: 1; height: 1px; background: rgba(44,26,18,0.09); }
+
+.date-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.date-card-saved {
+  background: var(--warm-white);
+  color: var(--espresso);
+  padding: 26px 26px 22px;
+  position: relative;
+  overflow: hidden;
+  animation: cardIn 0.4s ease;
+  border: 1px solid rgba(44,26,18,0.09);
+  border-top: 3px solid var(--cherry);
+  box-shadow: var(--shadow-sm);
+}
+
+.date-card-saved::before {
+  content: '♡';
+  position: absolute;
+  bottom: -20px; right: -8px;
+  font-family: 'Bodoni Moda', serif;
+  font-style: italic;
+  font-size: 7rem;
+  color: rgba(139,38,53,0.04);
+  pointer-events: none;
+  line-height: 1;
+}
+
+.dc-wax {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  width: 28px;
+  height: 28px;
+  background: var(--cherry);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(139,38,53,0.3);
+  font-size: 0.48rem;
+  color: rgba(255,255,255,0.5);
+  font-family: 'Courier Prime', monospace;
+  flex-shrink: 0;
+}
+
+.dc-delete {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  color: var(--dusty);
+  cursor: pointer;
+  font-size: 0.75rem;
+  transition: color 0.2s;
+  padding: 4px;
+  z-index: 1;
+}
+
+.dc-delete:hover { color: var(--cherry); }
+
+.dc-label {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.45rem;
+  letter-spacing: 0.44em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.65;
+  margin-bottom: 13px;
+}
+
+.dc-letter-header {
+  margin-bottom: 13px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(44,26,18,0.07);
+}
+
+.dc-to, .dc-from {
+  font-family: 'La Belle Aurore', cursive;
+  font-size: 1.28rem;
+  color: var(--espresso);
+  line-height: 1.35;
+}
+
+.dc-field-label {
+  font-family: 'Spectral', serif;
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--faded);
+  margin-right: 8px;
+}
+
+.dc-time {
+  font-family: 'Bodoni Moda', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--cherry-muted);
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+
+.dc-places { margin-bottom: 12px; }
+
+.dc-place-item {
+  font-family: 'Spectral', serif;
+  font-size: 0.93rem;
+  color: var(--espresso);
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(44,26,18,0.06);
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+
+.dc-place-dot { font-size: 0.4rem; color: var(--cherry); flex-shrink: 0; }
+
+.dc-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+
+.dc-pill {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.47rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--faded);
+  border: 1px solid var(--dusty);
+  padding: 3px 9px;
+}
+
+.dc-note {
+  font-family: 'Spectral', serif;
+  font-style: italic;
+  font-size: 0.96rem;
+  color: var(--faded);
+  line-height: 1.65;
+  border-top: 1px solid rgba(44,26,18,0.07);
+  padding-top: 11px;
+  margin-top: 4px;
+}
+
+/* SAVED CARD INTERACTIONS */
+.date-card-saved {
+  cursor: pointer;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.date-card-saved:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.date-card-saved.completed { border-top-color: var(--gold); }
+
+/* Star badge — top-left on completed cards */
+.dc-star-badge {
+  position: absolute;
+  top: 11px;
+  left: 11px;
+  font-size: 0.95rem;
+  color: var(--gold);
+  line-height: 1;
+  animation: starPop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  pointer-events: none;
+}
+
+@keyframes starPop {
+  from { transform: scale(0) rotate(-25deg); opacity: 0; }
+  to   { transform: scale(1) rotate(0deg);   opacity: 1; }
+}
+
+/* Bottom action row */
+.dc-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  padding-top: 11px;
+  border-top: 1px solid rgba(44,26,18,0.07);
+}
+
+.dc-wedidit-btn {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.5rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: none;
+  border: 1px solid var(--dusty);
+  color: var(--faded);
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: all 0.22s;
+}
+
+.dc-wedidit-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+.dc-wedidit-btn.done {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: white;
+}
+
+.dc-delete-action {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.48rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: none;
+  border: none;
+  color: var(--dusty);
+  cursor: pointer;
+  transition: color 0.2s;
+  padding: 6px 0;
+}
+
+.dc-delete-action:hover { color: var(--cherry); }
+
+/* TOAST */
+.toast {
+  position: fixed;
+  top: 26px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-22px);
+  background: var(--espresso);
+  color: var(--cream);
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.57rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  padding: 12px 26px;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s;
+  z-index: 900;
+  white-space: nowrap;
+  border-left: 3px solid var(--cherry);
+}
+
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.empty-state { text-align: center; padding: 56px 0; display: none; }
+.empty-state.show { display: block; }
+
+.empty-text {
+  font-family: 'Spectral', serif;
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--faded);
+}
+
+/* RESPONSIVE */
+@media (max-width: 720px) {
+  .app-header { grid-template-columns: 1fr 1fr; }
+  .header-center { display: none; }
+  .search-wrap, .results-wrap, .saved-section { padding: 0 24px; }
+  .app-header { padding: 20px 24px; }
+  .search-label { font-size: 2rem; }
+  .builder-inner { padding: 18px 24px 44px; }
+  .builder-grid { grid-template-columns: 1fr; }
+  .builder-inner::after { left: 44px; }
+}
+
+/* Account stationery */
+[hidden] { display:none !important; }
+.account-button { justify-self:end; background:var(--warm-white); border:1px solid var(--dusty); color:var(--cherry); padding:10px 16px; border-radius:24px; font:12px 'Courier Prime',monospace; cursor:pointer; max-width:100%; overflow:hidden; text-overflow:ellipsis; }
+#authDialog { margin:auto; width:min(470px,calc(100% - 28px)); max-height:calc(100dvh - 32px); border:1px solid var(--petal); background:var(--warm-white); color:var(--espresso); padding:0; box-shadow:var(--shadow-lg); overflow:auto; }
+#authDialog::backdrop { background:rgba(44,26,18,.58); backdrop-filter:blur(5px); }
+.auth-paper { padding:42px 38px 28px; position:relative; border-top:5px solid var(--cherry); }
+.auth-close { position:absolute; top:10px; right:14px; border:0; background:none; color:var(--faded); font-size:26px; cursor:pointer; width:36px; height:36px; }
+.auth-stamp { border:1px dashed var(--petal); width:44px; height:49px; display:grid; place-items:center; color:var(--cherry); font-size:30px; transform:rotate(9deg); margin:0 auto 22px; }
+.auth-eyebrow { text-align:center; font:9px 'Courier Prime',monospace; letter-spacing:2px; color:var(--faded); }
+.auth-script { font:25px 'La Belle Aurore',cursive; text-align:center; color:var(--cherry-muted); margin:16px 0 2px; }
+#authTitle { font:italic 32px/1.15 'Bodoni Moda',serif; text-align:center; letter-spacing:-1px; }
+.auth-subtitle { font-size:15px; text-align:center; color:var(--faded); margin:12px 0 24px; }
+.auth-tabs { display:flex; border-bottom:1px solid var(--dusty); margin:25px 0 20px; }
+.auth-tabs button { width:50%; padding:12px 4px; background:none; border:0; border-bottom:2px solid transparent; color:var(--faded); font:12px 'Courier Prime',monospace; cursor:pointer; }
+.auth-tabs button[aria-pressed=true] { border-bottom-color:var(--cherry); color:var(--cherry); }
+#authForm label { display:block; font:11px 'Courier Prime',monospace; letter-spacing:1px; margin:17px 0 8px; }
+#authForm input { width:100%; min-width:0; padding:13px 12px; font:16px 'Spectral',serif; border:1px solid var(--dusty); border-radius:3px; background:var(--warm-white); color:var(--espresso); }
+#authForm input:focus { outline:2px solid var(--petal); outline-offset:2px; }
+.auth-password { display:flex; border:1px solid var(--dusty); border-radius:3px; }
+.auth-password input { border:0 !important; }
+.auth-password button { padding:0 12px; color:var(--cherry); border:0; background:none; cursor:pointer; font:11px 'Courier Prime',monospace; }
+.auth-link,.auth-guest { background:none; border:0; color:var(--cherry); cursor:pointer; font:12px 'Courier Prime',monospace; padding:14px 0; }
+.auth-guest { width:100%; text-align:center; color:var(--faded); margin-top:8px; }
+.auth-submit { width:100%; background:var(--cherry); color:var(--warm-white); border:1px solid var(--cherry); padding:15px; font:12px 'Courier Prime',monospace; letter-spacing:1px; cursor:pointer; border-radius:3px; }
+.auth-submit:hover { background:var(--espresso); }
+#authDialog button:disabled { opacity:.5; cursor:wait; }
+#authMessage { font-size:14px; line-height:1.5; margin:5px 0 16px; }
+#authMessage:empty { margin:0; }
+#accountEmail { text-align:center; overflow-wrap:anywhere; margin:24px 0; }
+.auth-footnote { font:italic 12px 'Spectral',serif; color:var(--faded); text-align:center; padding-top:15px; border-top:1px solid var(--blush); margin-top:8px; }
+@media(max-width:500px) { .auth-paper { padding:36px 22px 22px; } #authTitle { font-size:29px; } }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms !important; animation-delay:0s !important; transition-duration:.01ms !important; } }
+
+.dc-share-actions { display:flex; flex-wrap:wrap; gap:10px; border-top:1px solid var(--blush); margin-top:14px; padding-top:14px; }
+.dc-share-actions button { background:none; border:1px solid var(--dusty); color:var(--cherry); padding:9px 12px; font:11px 'Courier Prime',monospace; cursor:pointer; }
+#shareDialog { margin:auto; width:min(460px,calc(100% - 28px)); max-height:90dvh; overflow:auto; padding:28px; border:1px solid var(--petal); border-top:4px solid var(--cherry); background:var(--warm-white); color:var(--espresso); }
+#shareDialog::backdrop { background:rgba(44,26,18,.55); }
+#shareDialog h2 { font:italic 26px 'Bodoni Moda',serif; margin-bottom:18px; }
+#shareDialog label { display:block; margin:14px 0 6px; font:12px 'Courier Prime',monospace; }
+#shareDialog input,#shareDialog textarea { width:100%; padding:10px; background:var(--warm-white); border:1px solid var(--dusty); color:var(--espresso); font:16px 'Spectral',serif; }
+#shareDialog textarea { min-height:220px; resize:vertical; }
+#shareDialog p { font-size:14px; margin:12px 0; }
+#shareDialog a { color:var(--cherry); }
+</style>
+</head>
+<body>
+<dialog id="authDialog" aria-label="Account">
+  <div class="auth-paper">
+    <button type="button" class="auth-close" onclick="closeAuth()" aria-label="Close account window">×</button>
+    <div class="auth-stamp" aria-hidden="true">♡</div>
+    <div class="auth-tabs" id="authTabs" aria-label="Account options">
+      <button type="button" id="loginTab" onclick="setAuthMode('login')">log in</button>
+      <button type="button" id="signupTab" onclick="setAuthMode('signup')">create account</button>
+    </div>
+    <p id="authMessage" role="status" aria-live="polite"></p>
+    <form id="authForm">
+      <div id="nameField" hidden><label for="nameInput">your name</label><input id="nameInput" autocomplete="nickname" maxlength="60" placeholder="what should we call you?"></div>
+      <div id="emailField"><label for="emailInput">email address</label><input id="emailInput" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+      <div id="passwordField"><label for="passwordInput">password</label><div class="auth-password"><input id="passwordInput" type="password" autocomplete="current-password" required placeholder="shh"><button type="button" id="showPassword" aria-label="Show password" aria-pressed="false" onclick="togglePassword()">show</button></div></div>
+      <div id="confirmField" hidden><label for="confirmInput">confirm password</label><input id="confirmInput" type="password" autocomplete="new-password" placeholder="secret prt 2"></div>
+      <button class="auth-submit" id="authSubmit" type="submit">let me in →</button>
+    </form>
+    <div id="accountPanel" hidden><p id="accountEmail"></p><p class="auth-subtitle">you're all signed in. let's make an evening of it.</p><button class="auth-submit" onclick="closeAuth()">back to exploring →</button><button class="auth-link" id="logoutBtn" onclick="signOut()">log out</button></div>
+  </div>
+</dialog>
+
+<dialog id="shareDialog" aria-labelledby="shareTitle">
+  <button type="button" class="auth-link" onclick="document.getElementById('shareDialog').close()">close ×</button>
+  <h2 id="shareTitle">share your evening</h2>
+  <form id="calendarForm" hidden>
+    <label for="calendarDate">date</label><input id="calendarDate" type="date" required>
+    <label for="calendarStart">starts at</label><input id="calendarStart" type="time" required>
+    <label for="calendarEndDate">end date</label><input id="calendarEndDate" type="date" required>
+    <label for="calendarEnd">ends at</label><input id="calendarEnd" type="time" required>
+    <p id="calendarError" role="alert"></p>
+    <button class="auth-submit" type="submit">open Google Calendar →</button>
+  </form>
+  <div id="textPanel" hidden>
+    <label for="dateMessage">your text</label><textarea id="dateMessage"></textarea>
+    <p><a id="smsLink" href="sms:">open Messages →</a></p>
+    <button type="button" class="auth-submit" onclick="copyDateText()">copy text ♡</button>
+    <p id="copyStatus" role="status">Choose a recipient in Messages. If your device can’t open Messages, copy and paste the text.</p>
+  </div>
+</dialog>
+
+<!-- ── COVER ─────────────────────────────── -->
+<div id="cover">
+
+  <!-- Bird flying in with love letter -->
+  <div class="cover-bird-outer">
+    <div class="cover-bird-inner">
+      <svg width="140" height="100" viewBox="0 0 140 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- String from beak to envelope -->
+        <line x1="12" y1="34" x2="22" y2="72" stroke="#d4a898" stroke-width="0.8" stroke-dasharray="2.5 2"/>
+        <!-- Envelope -->
+        <g transform="translate(4, 68)">
+          <rect x="0" y="0" width="36" height="26" rx="1.5" fill="#f3e9d6" stroke="#c9b5aa" stroke-width="1"/>
+          <path d="M0 0 L18 14 L36 0" stroke="#c9b5aa" stroke-width="1" fill="none"/>
+          <path d="M0 26 L13 12" stroke="#c9b5aa" stroke-width="0.7"/>
+          <path d="M36 26 L23 12" stroke="#c9b5aa" stroke-width="0.7"/>
+          <text x="13" y="22" font-family="Georgia, serif" font-size="8" fill="#8b2635" opacity="0.5">♡</text>
+        </g>
+        <!-- Tail feathers -->
+        <path d="M118 40 Q134 31 126 21 Q120 34 118 40Z" fill="#d4a898"/>
+        <path d="M118 43 Q136 53 128 63 Q120 51 118 43Z" fill="#c9b5aa"/>
+        <!-- Body -->
+        <ellipse cx="68" cy="39" rx="50" ry="20" fill="#e8cfc2"/>
+        <!-- Head -->
+        <circle cx="26" cy="29" r="18" fill="#e8cfc2"/>
+        <!-- Eye -->
+        <circle cx="20" cy="24" r="4" fill="#2c1a12"/>
+        <circle cx="18.5" cy="22.8" r="1.4" fill="white"/>
+        <!-- Beak upper -->
+        <path d="M11 27 L0 22 Q3 27 2 28 Z" fill="#c4974a"/>
+        <!-- Beak lower -->
+        <path d="M11 32 L0 28 Q3 33 2 34 Z" fill="#b8863c"/>
+        <!-- Wing (animatable group) -->
+        <g class="bird-wing">
+          <path d="M60 27 Q68 6 102 27 Q84 20 60 27Z" fill="#d4a898"/>
+        </g>
+        <!-- Belly sheen -->
+        <ellipse cx="58" cy="46" rx="20" ry="9" fill="rgba(253,247,239,0.28)"/>
+        <!-- Tiny feather detail on head -->
+        <path d="M26 12 Q30 6 34 11" stroke="#c9b5aa" stroke-width="1" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="cover-inner">
+    <div class="cover-headline">
+      date<br>
+      <span class="accent-word">night</span>
+    </div>
+    <div class="cover-divider">
+      <div class="cover-divider-line"></div>
+      <div class="cover-divider-dot">✦</div>
+      <div class="cover-divider-line"></div>
+    </div>
+    <button class="enter-btn" onclick="enterApp()">let's go</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ── APP ───────────────────────────────── -->
+<div id="app">
+  <header class="app-header">
+    <div class="app-logo">date night</div>
+    <button class="account-button" id="accountBtn" onclick="openAuth()">log in ♡</button>
+  </header>
+
+  <section class="search-wrap">
+    <span class="search-label">tonight I want…</span>
+    <div class="search-bar-wrap">
+      <textarea class="search-bar" id="searchInput" rows="2"
+        placeholder="something cozy, cheap wine, outdoor lights, good food…"></textarea>
+      <button class="search-go" id="goBtn" onclick="doSearch()">search →</button>
+    </div>
+    <div class="moods" id="moodTags">
+      <button class="mood-tag" onclick="toggleMood(this,'low budget')">low budget</button>
+      <button class="mood-tag" onclick="toggleMood(this,'viewpoint')">viewpoint</button>
+      <button class="mood-tag" onclick="toggleMood(this,'outdoors')">outdoors</button>
+      <button class="mood-tag" onclick="toggleMood(this,'romantic')">romantic</button>
+      <button class="mood-tag" onclick="toggleMood(this,'coffee & walk')">coffee & walk</button>
+      <button class="mood-tag" onclick="toggleMood(this,'foodie')">foodie</button>
+      <button class="mood-tag" onclick="toggleMood(this,'night out')">night out</button>
+      <button class="mood-tag" onclick="toggleMood(this,'cozy')">cozy</button>
+      <button class="mood-tag" onclick="toggleMood(this,'adventurous')">adventurous</button>
+      <button class="mood-tag" onclick="toggleMood(this,'wine & dine')">wine & dine</button>
+      <button class="mood-tag" onclick="toggleMood(this,'art & culture')">art & culture</button>
+    </div>
+    <div class="loc-strip">
+      <span class="loc-label">near</span>
+      <input class="loc-field" type="text" id="locInput"
+        placeholder="city or zip…" value="Los Angeles, CA" />
+      <button class="gps-btn" onclick="useGPS()">⊕ use gps</button>
+    </div>
+    <div class="err-msg" id="errMsg"></div>
+  </section>
+
+  <div class="loading-strip" id="loading">
+    <span class="loading-text">finding something special…</span>
+    <div class="loading-dots">
+      <div class="loading-dot"></div>
+      <div class="loading-dot"></div>
+      <div class="loading-dot"></div>
+    </div>
+  </div>
+
+  <section class="results-wrap" id="resultsWrap">
+    <div class="results-head">
+      <div class="results-title">spots for you</div>
+      <div class="results-count" id="resultsCount"></div>
+    </div>
+    <div class="places-grid" id="placesGrid"></div>
+    <div class="empty-state" id="emptyState">
+      <div class="empty-text">nothing came up — try a different vibe ✦</div>
+    </div>
+    <div class="load-more-wrap" id="loadMoreWrap">
+      <button class="load-more-btn" id="loadMoreBtn" onclick="loadMore()">load more spots →</button>
+    </div>
+  </section>
+
+<section class="saved-section" id="favoritesSection" hidden style="display:block;margin-top:30px">
+  <div class="saved-head"><div class="saved-title">your favorite spots ♡</div><div class="saved-rule"></div></div>
+  <div class="date-cards-grid" id="favoritesGrid"></div>
+</section>
+  <section class="saved-section" id="savedSection">
+    <div class="saved-head">
+      <div class="saved-title">your date cards</div>
+      <div class="saved-rule"></div>
+    </div>
+    <div class="date-cards-grid" id="dateCardsGrid"></div>
+  </section>
+</div>
+
+<!-- FLOATING BAR -->
+<div class="floating-bar" id="floatingBar">
+  <div class="floating-bar-inner">
+    <span class="floating-count" id="floatCount">0 places added</span>
+    <button class="floating-make-btn" onclick="openBuilder()">make date card →</button>
+  </div>
+</div>
+
+<!-- ── BUILDER SHEET — LOVE LETTER PAPER ── -->
+<div class="date-builder" id="dateBuilder">
+  <div class="builder-torn-edge"></div>
+  <div class="builder-inner">
+    <div class="builder-drag" onclick="closeBuilder()"></div>
+
+    <div class="builder-header">
+      <div>
+        <div class="builder-title">from me to you ✦</div>
+      </div>
+      <button class="builder-close" onclick="closeBuilder()">✕</button>
+    </div>
+
+    <!-- To / From — love letter address style -->
+    <div class="letter-address-section">
+      <div class="letter-address-row">
+        <span class="letter-address-label">To</span>
+        <input class="letter-address-input" type="text" id="bTo" placeholder="" autocomplete="off" />
+      </div>
+      <div class="letter-address-row">
+        <span class="letter-address-label">From</span>
+        <input class="letter-address-input" type="text" id="bFrom" placeholder="" autocomplete="off" />
+      </div>
+    </div>
+
+    <div class="selected-places" id="selectedPillsWrap"></div>
+
+    <!-- Letter body fields — all on typing lines -->
+    <div class="builder-grid">
+      <div class="builder-field">
+        <label>date & time</label>
+        <input class="builder-input" type="text" id="bTime"
+          placeholder="friday @ 7pm…" />
+      </div>
+      <div class="builder-field">
+        <label>meeting up</label>
+        <input class="builder-input" type="text" id="bMeetup"
+          placeholder="i'll pick you up…" />
+      </div>
+      <div class="builder-field full-col">
+        <label>what to wear</label>
+        <div class="outfit-tags">
+          <button class="outfit-tag" onclick="toggleOutfit(this)">casual</button>
+          <button class="outfit-tag" onclick="toggleOutfit(this)">dressy casual</button>
+          <button class="outfit-tag" onclick="toggleOutfit(this)">fancy</button>
+          <button class="outfit-tag" onclick="toggleOutfit(this)">all black</button>
+          <button class="outfit-tag" onclick="toggleOutfit(this)">neutral tones</button>
+          <button class="outfit-tag" onclick="toggleOutfit(this)">comfy</button>
+        </div>
+        <input class="builder-input" type="text" id="bOutfit"
+          placeholder="...:3" />
+      </div>
+      <div class="builder-field full-col">
+        <label>a little note</label>
+        <textarea class="builder-input" id="bNote" rows="3"
+          placeholder="see you soon <3"></textarea>
+      </div>
+    </div>
+
+    <button class="save-card-btn" onclick="saveCard()">postage</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+// Add your own project URL and public client key here before running locally.
+const SUPABASE_URL = 'YOUR_SUPABASE_PROJECT_URL';
+const SUPABASE_KEY = 'YOUR_SUPABASE_PUBLISHABLE_KEY';
+// Keep the login session after a page refresh.
+// Confirmation and password reset links can also restore a session.
+const db = window.supabase?.createClient(SUPABASE_URL, SUPABASE_KEY, {
+  auth: {
+    persistSession: true,
+    autoRefreshToken: true,
+    detectSessionInUrl: true
+  }
+});
+
+// Use a restricted Places key for local testing. Do not commit a real key.
+const API_KEY = 'YOUR_GOOGLE_PLACES_API_KEY';
+let selectedPlaces = [];
+let dateCards = [];
+let favorites = [];
+let activeSearch = 0;
+let editingCardId = null;
+let totalShown = 0;
+let nextPageToken = null;
+let currentQuery = '';
+
+function enterApp() {
+  document.getElementById('cover').classList.add('hidden');
+  document.getElementById('app').classList.add('visible');
+}
+
+// Mood buttons add or remove words in the search box.
+function toggleMood(el, word) {
+  el.classList.toggle('on');
+  const box = document.getElementById('searchInput');
+  const parts = box.value.split(',').map(w => w.trim()).filter(Boolean);
+  const i = parts.findIndex(p => p.toLowerCase() === word.toLowerCase());
+  if (i === -1) parts.push(word); else parts.splice(i, 1);
+  box.value = parts.join(', ');
+}
+
+function useGPS() {
+  if (!navigator.geolocation) return;
+  navigator.geolocation.getCurrentPosition(pos => {
+    document.getElementById('locInput').value =
+      `${pos.coords.latitude.toFixed(4)},${pos.coords.longitude.toFixed(4)}`;
+  });
+}
+
+// Turn common date ideas into search terms. More specific categories come first.
+function buildSearchIntent(rawInput) {
+  const lower = rawInput.toLowerCase();
+  const parts = lower.split(',').map(x => x.trim()).filter(Boolean);
+  const primary = parts[0] || lower;
+  const INTENTS = [
+    { match: ['bunny cafe','rabbit cafe','bunny cafes','rabbit cafes'], query: 'rabbit bunny cafe', includedTypes: [] },
+    { match: ['cat cafe','cat cafes','kitty cafe'], query: 'cat cafe', includedTypes: [] },
+    { match: ['dog cafe','puppy cafe'], query: 'dog cafe', includedTypes: [] },
+    { match: ['animal cafe','pet cafe'], query: 'animal cafe', includedTypes: [] },
+    { match: ['bar','bars','dive bar','cheap bar','low budget bar','beer','pub','pubs','night out','nightlife','cocktail'], query: 'bar', includedTypes: ['bar'] },
+    { match: ['wine','winery','wine bar','wine & dine','wine and dine'], query: 'wine bar', includedTypes: ['wine_bar'] },
+    { match: ['coffee & walk','coffee walk','coffee shop','cafe','coffee'], query: 'coffee shop cafe', includedTypes: ['cafe','coffee_shop'] },
+    { match: ['viewpoint','overlook','scenic view','vista','lookout','hiking','hike','trail','mountain','peak'], query: 'scenic viewpoint overlook', includedTypes: ['scenic_viewpoint','park','hiking_area'] },
+    { match: ['picnic','park','parks','outdoor','outdoors','outside','nature','open air'], query: 'park picnic outdoor', includedTypes: ['park'] },
+    { match: ['museum','art gallery','gallery','art & culture','culture','exhibit'], query: 'museum art gallery', includedTypes: ['museum','art_gallery'] },
+    { match: ['live music','concert','jazz','music venue'], query: 'live music venue', includedTypes: ['night_club','bar'] },
+    { match: ['bowling','mini golf','arcade','game night','activities','fun','adventure','adventurous'], query: 'fun date activities bowling arcade', includedTypes: ['bowling_alley','amusement_center'] },
+    { match: ['brunch'], query: 'brunch restaurant', includedTypes: ['brunch_restaurant','breakfast_restaurant'] },
+    { match: ['italian'], query: 'italian restaurant', includedTypes: ['italian_restaurant'] },
+    { match: ['sushi','japanese'], query: 'sushi restaurant', includedTypes: ['sushi_restaurant','japanese_restaurant'] },
+    { match: ['mexican','tacos'], query: 'mexican restaurant', includedTypes: ['mexican_restaurant'] },
+    { match: ['ramen','noodle'], query: 'ramen noodle restaurant', includedTypes: ['ramen_restaurant'] },
+    { match: ['pizza'], query: 'pizza restaurant', includedTypes: ['pizza_restaurant'] },
+    { match: ['seafood','fish'], query: 'seafood restaurant', includedTypes: ['seafood_restaurant'] },
+    { match: ['steak','steakhouse'], query: 'steakhouse', includedTypes: ['steak_house'] },
+    { match: ['romantic','intimate','fine dining','fancy'], query: 'romantic intimate restaurant', includedTypes: ['restaurant'] },
+    { match: ['low budget','cheap','affordable','budget'], query: 'affordable budget restaurant', includedTypes: ['restaurant','cafe'] },
+    { match: ['cozy','cosy','comfort food','warm'], query: 'cozy restaurant cafe', includedTypes: ['restaurant','cafe'] },
+    { match: ['foodie','dinner','food','eat'], query: 'restaurant', includedTypes: ['restaurant'] },
+  ];
+  // Match keywords using word boundaries so e.g. "cafe" won't hijack "cat cafe"
+  const matchesKeyword = (text, kw) => {
+    const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp(`(?<![a-z])${escaped}(?![a-z])`, 'i').test(text);
+  };
+  for (const intent of INTENTS) {
+    if (intent.match.some(k => matchesKeyword(primary, k))) {
+      const extras = parts.slice(1).filter(p => !intent.match.some(k => matchesKeyword(p,k)));
+      return { ...intent, query: [intent.query, ...extras].join(' ') };
+    }
+  }
+  return { query: rawInput, includedTypes: [] };
+}
+
+// Budget words influence the search, but they do not set an exact price limit.
+// The place types from buildSearchIntent are not sent as filters here.
+async function fetchPlaces(pageToken = null) {
+  const loc = document.getElementById('locInput').value.trim();
+  const searchInput = document.getElementById('searchInput').value;
+  let query = currentQuery + ' in ' + loc;
+  const searchLower = searchInput.toLowerCase();
+  if (/high budget|fancy|upscale|expensive|splurge|fine dining/.test(searchLower)) {
+    query += ' upscale fancy expensive fine dining';
+  } else if (/low budget|cheap|affordable|budget|inexpensive/.test(searchLower)) {
+    query += ' cheap affordable budget inexpensive';
+  }
+  const body = { textQuery: query, maxResultCount: 20, languageCode: 'en' };
+  if (pageToken) body.pageToken = pageToken;
+  const resp = await fetch('https://places.googleapis.com/v1/places:searchText', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-Goog-Api-Key': API_KEY,
+      'X-Goog-FieldMask': 'places.id,places.displayName,places.rating,places.formattedAddress,places.priceLevel,places.photos,places.websiteUri,nextPageToken'
+    },
+    body: JSON.stringify(body)
+  });
+  const data = await resp.json();
+  if (!resp.ok && !data.error) throw new Error('Places search failed (' + resp.status + ')');
+  if (data.error) throw new Error(data.error.message);
+  return data;
+}
+
+async function doSearch() {
+  const raw = document.getElementById('searchInput').value.trim();
+  const loc = document.getElementById('locInput').value.trim();
+  if (!raw) return showErr('what are you in the mood for?');
+  if (!loc) return showErr('where are you?');
+  clearErr();
+  setLoading(true);
+  document.getElementById('placesGrid').innerHTML = '';
+  document.getElementById('resultsWrap').classList.remove('show');
+  document.getElementById('emptyState').classList.remove('show');
+  document.getElementById('loadMoreWrap').classList.remove('show');
+  totalShown = 0;
+  nextPageToken = null;
+  const intent = buildSearchIntent(raw);
+  currentQuery = intent.query;
+  try {
+    let data = await fetchPlaces();
+    // Rabbit cafés can be listed under 'rabbit', 'bunny', or animal encounters.
+    // Keep the intended animal in the query rather than silently showing cat cafés.
+    if (!(data.places || []).length && /\b(bunny|rabbit)\b/i.test(raw)) {
+      currentQuery = 'rabbit petting cafe animal encounter';
+      data = await fetchPlaces();
+    }
+    if (/\b(bunny|rabbit)\b/i.test(raw)) {
+      const rabbitMatches = (data.places || []).filter(p => /\b(bunny|bunnies|rabbit|rabbits)\b/i.test(p.displayName?.text || ''));
+      // Reject unrelated cat cafés returned by fuzzy Google relevance matching.
+      if (!rabbitMatches.length) {
+        currentQuery = 'bunny rabbit petting zoo cafe';
+        const alt = await fetchPlaces();
+        const moreMatches = (alt.places || []).filter(p => /\b(bunny|bunnies|rabbit|rabbits)\b/i.test(p.displayName?.text || ''));
+        data = {...alt, places: moreMatches, nextPageToken:null};
+      } else data = {...data, places: rabbitMatches, nextPageToken:null};
+    }
+    nextPageToken = data.nextPageToken || null;
+    renderResults(data.places || [], false);
+  } catch(e) {
+    setLoading(false);
+    showErr('something went wrong — ' + e.message);
+  }
+}
+
+// Keep the next page token so more places can be loaded without starting over.
+async function loadMore() {
+  if (!nextPageToken) return;
+  const btn = document.getElementById('loadMoreBtn');
+  btn.disabled = true;
+  btn.textContent = 'loading…';
+  try {
+    const data = await fetchPlaces(nextPageToken);
+    nextPageToken = data.nextPageToken || null;
+    renderResults(data.places || [], true);
+  } catch(e) {
+    showErr('couldn\'t load more — ' + e.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'load more spots →';
+  }
+}
+
+const PRICE_MAP = {
+  PRICE_LEVEL_FREE: 'free',
+  PRICE_LEVEL_INEXPENSIVE: '$',
+  PRICE_LEVEL_MODERATE: '$$',
+  PRICE_LEVEL_EXPENSIVE: '$$$',
+  PRICE_LEVEL_VERY_EXPENSIVE: '$$$$'
+};
+
+function fmtStars(r) {
+  if (!r) return '';
+  const full = Math.round(r);
+  return '★'.repeat(full) + '☆'.repeat(5 - full) + ' ' + r.toFixed(1);
+}
+
+function escapeAttr(str) {
+  return (str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, ' ');
+}
+
+function htmlSafe(x) { return String(x ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function placeKey(p) { return p.id || `${p.name}|${p.addr}`; }
+function favoriteContains(id) { return favorites.some(p => p.place_id === id); }
+function renderFavorites() {
+  const section = document.getElementById('favoritesSection');
+  const grid = document.getElementById('favoritesGrid');
+  if (!section || !grid) return;
+  section.hidden = !currentUser;
+  grid.replaceChildren();
+  for (const p of favorites) {
+    const item = document.createElement('div'); item.className = 'date-card-saved';
+    const name = document.createElement('strong'); name.textContent = p.name;
+    const addr = document.createElement('p'); addr.textContent = p.address || '';
+    const add = document.createElement('button'); add.className = 'dc-delete-action'; add.textContent = 'add to date +';
+    add.onclick = () => { if (!selectedPlaces.some(x => placeKey(x) === p.place_id)) selectedPlaces.push({id:p.place_id,name:p.name,addr:p.address}); updateFloatingBar(); showToast('added to date ♡'); };
+    const remove = document.createElement('button'); remove.className = 'dc-delete-action'; remove.textContent = 'remove favorite';
+    remove.onclick = () => toggleFavorite({id:p.place_id,name:p.name,addr:p.address});
+    item.append(name,addr,add,document.createTextNode(' · '),remove); grid.appendChild(item);
+  }
+}
+// Save favorites to the signed-in account instead of just keeping them on screen.
+async function toggleFavorite(place) {
+  if (!currentUser) { openAuth('login'); showAuthMessage('Log in to save your favorite places.'); return; }
+  const id = placeKey(place), previous = [...favorites];
+  try {
+    if (favoriteContains(id)) {
+      const {error} = await db.from('favorites').delete().eq('user_id',currentUser.id).eq('place_id',id);
+      if (error) throw error;
+      favorites = favorites.filter(p => p.place_id !== id);
+      showToast('favorite removed');
+    } else {
+      const item = {user_id:currentUser.id,place_id:id,name:place.name,address:place.addr || ''};
+      const {error} = await db.from('favorites').upsert(item,{onConflict:'user_id,place_id'});
+      if (error) throw error;
+      favorites.push(item);
+      showToast('favorite saved ♡');
+    }
+    renderFavorites(); document.querySelectorAll('[data-favorite-id]').forEach(b => { b.textContent = favoriteContains(b.dataset.favoriteId) ? '♥ saved' : '♡ favorite'; });
+  } catch(e) { favorites=previous; showErr('Could not save favorite: '+e.message); }
+}
+// Reload both saved lists when the user signs in.
+async function loadUserData() {
+  if (!currentUser || !db) return;
+  const userId=currentUser.id;
+  const [plansResult, favResult] = await Promise.all([
+    db.from('date_plans').select('id,completed,details,created_at').eq('user_id',userId).order('created_at',{ascending:false}),
+    db.from('favorites').select('place_id,name,address').eq('user_id',userId).order('created_at',{ascending:false})
+  ]);
+  if (currentUser?.id !== userId) return;
+  if (plansResult.error || favResult.error) { showErr('Saved data could not load: '+(plansResult.error || favResult.error).message+' — run the supplied Supabase setup SQL.'); return; }
+  dateCards=(plansResult.data||[]).map(p=>({id:p.id,completed:p.completed,...(p.details||{})}));
+  favorites=favResult.data||[];
+  document.getElementById('savedSection').classList.toggle('show',dateCards.length>0);
+  if(dateCards.length) renderSavedCards();
+  renderFavorites();
+}
+// Build the visible cards from the Places API response.
+function renderResults(places, append) {
+  setLoading(false);
+  document.getElementById('resultsWrap').classList.add('show');
+  if (!places.length && !append) {
+    document.getElementById('emptyState').classList.add('show');
+    return;
+  }
+  const grid = document.getElementById('placesGrid');
+  places.forEach((p, i) => {
+    const globalIdx = totalShown + i;
+    const name = p.displayName?.text || 'Unknown';
+    const id = p.id || `${name}|${p.formattedAddress || ''}`;
+    const addr = p.formattedAddress || '';
+    const rating = p.rating;
+    const price = PRICE_MAP[p.priceLevel] || '';
+    const website = p.websiteUri || '';
+    const photoName = p.photos?.[0]?.name;
+    const card = document.createElement('div');
+    card.className = 'place-card';
+    card.style.animationDelay = `${i * 0.06}s`;
+    const imgContent = photoName
+      ? `<img src="https://places.googleapis.com/v1/${photoName}/media?maxWidthPx=400&key=${API_KEY}" alt="${htmlSafe(name)}" loading="lazy" />`
+      : `<div class="card-img-placeholder">♡</div>`;
+    card.innerHTML = `
+      <div class="card-overflow-clip">
+        <div class="card-img">
+          ${imgContent}
+          <div class="select-overlay"><span class="select-check">✓ added</span></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-num">no. ${String(globalIdx + 1).padStart(2, '0')}</div>
+        <div class="card-name">${htmlSafe(name)}</div>
+        <div class="card-meta">
+          ${rating ? `<span class="card-rating">${fmtStars(rating)}</span>` : ''}
+          ${price  ? `<span class="card-price">${price}</span>` : ''}
+        </div>
+        <div class="card-addr">${htmlSafe(addr)}</div>
+        ${website ? `<a class="card-site" href="${htmlSafe(website)}" target="_blank" rel="noopener">visit site →</a>` : ''}
+        <div class="card-divider"></div>
+        <button class="card-add-btn" >
+          add to date
+        </button>
+      </div>
+    `;
+    card.querySelector('.card-add-btn').addEventListener('click', ev => { ev.stopPropagation(); togglePlace(ev.currentTarget,name,addr); });
+    const favoriteBtn = document.createElement('button');
+    favoriteBtn.className = 'card-add-btn'; favoriteBtn.dataset.favoriteId=id;
+    favoriteBtn.textContent = favoriteContains(id) ? '♥ saved' : '♡ favorite';
+    favoriteBtn.addEventListener('click',ev=>{ev.stopPropagation(); toggleFavorite({id,name,addr});});
+    card.querySelector('.card-body').appendChild(favoriteBtn);
+    grid.appendChild(card);
+  });
+  totalShown += places.length;
+  document.getElementById('resultsCount').textContent = `${totalShown} spot${totalShown !== 1 ? 's' : ''}`;
+  const loadMoreWrap = document.getElementById('loadMoreWrap');
+  if (nextPageToken) loadMoreWrap.classList.add('show');
+  else loadMoreWrap.classList.remove('show');
+}
+
+function togglePlace(btn, name, addr) {
+  const card = btn.closest('.place-card');
+  const isOn = card.classList.contains('selected');
+  if (isOn) {
+    card.classList.remove('selected');
+    btn.textContent = 'add to date';
+    selectedPlaces = selectedPlaces.filter(p => p.name !== name);
+  } else {
+    card.classList.add('selected');
+    btn.textContent = '✓ added';
+    selectedPlaces.push({ id: name+'|'+addr, name, addr });
+  }
+  updateFloatingBar();
+}
+
+function updateFloatingBar() {
+  const bar = document.getElementById('floatingBar');
+  const count = document.getElementById('floatCount');
+  if (selectedPlaces.length > 0) {
+    bar.classList.add('show');
+    count.textContent = `${selectedPlaces.length} place${selectedPlaces.length > 1 ? 's' : ''} added`;
+  } else {
+    bar.classList.remove('show');
+  }
+}
+
+function openBuilder() {
+  renderPills();
+  document.getElementById('dateBuilder').classList.add('open');
+  document.getElementById('floatingBar').classList.remove('show');
+}
+
+function closeBuilder() {
+  document.getElementById('dateBuilder').classList.remove('open');
+  editingCardId = null;
+  if (selectedPlaces.length > 0) document.getElementById('floatingBar').classList.add('show');
+}
+
+function openBuilderForEdit(cardId) {
+  const card = dateCards.find(c => c.id === cardId);
+  if (!card) return;
+  editingCardId = cardId;
+  selectedPlaces = [...card.places];
+  document.getElementById('bTo').value     = card.to     || '';
+  document.getElementById('bFrom').value   = card.from   || '';
+  document.getElementById('bTime').value   = card.time   || '';
+  document.getElementById('bMeetup').value = card.meetup || '';
+  document.getElementById('bOutfit').value = card.outfit || '';
+  document.getElementById('bNote').value   = card.note   || '';
+  document.querySelectorAll('.outfit-tag').forEach(t => {
+    t.classList.toggle('on', t.textContent.trim() === card.outfit);
+  });
+  renderPills();
+  document.getElementById('dateBuilder').classList.add('open');
+  document.getElementById('floatingBar').classList.remove('show');
+}
+
+function renderPills() {
+  const wrap = document.getElementById('selectedPillsWrap');
+  wrap.innerHTML = '';
+  selectedPlaces.forEach((p, i) => {
+    const pill = document.createElement('div');
+    pill.className = 'place-pill';
+    pill.innerHTML = `<span>${htmlSafe(p.name)}</span><button class="pill-remove" onclick="removePill(${i})">×</button>`;
+    wrap.appendChild(pill);
+  });
+}
+
+function removePill(i) {
+  const removedName = selectedPlaces[i].name;
+  selectedPlaces.splice(i, 1);
+  document.querySelectorAll('.place-card.selected').forEach(card => {
+    if (card.querySelector('.card-name')?.textContent === removedName) {
+      card.classList.remove('selected');
+      const btn = card.querySelector('.card-add-btn');
+      if (btn) btn.textContent = 'add to date';
+    }
+  });
+  renderPills();
+  updateFloatingBar();
+  if (selectedPlaces.length === 0) closeBuilder();
+}
+
+function toggleOutfit(el) {
+  document.querySelectorAll('.outfit-tag').forEach(t => t.classList.remove('on'));
+  el.classList.add('on');
+  document.getElementById('bOutfit').value = el.textContent;
+}
+
+// The same form is used for new plans and editing existing ones.
+async function saveCard() {
+  if (selectedPlaces.length === 0) return;
+  const fields = {
+    places: [...selectedPlaces],
+    to:     document.getElementById('bTo').value,
+    from:   document.getElementById('bFrom').value,
+    time:   document.getElementById('bTime').value,
+    meetup: document.getElementById('bMeetup').value,
+    outfit: document.getElementById('bOutfit').value,
+    note:   document.getElementById('bNote').value,
+  };
+  if (!currentUser) { openAuth('login'); showAuthMessage('Log in to save date plans.'); return; }
+  const editing = editingCardId !== null;
+  try {
+    const payload={user_id:currentUser.id,details:fields};
+    let result;
+    if (editing) {
+      result=await db.from('date_plans').update({details:fields}).eq('id',editingCardId).eq('user_id',currentUser.id).select('id').single();
+    } else {
+      result=await db.from('date_plans').insert({...payload,completed:false}).select('id').single();
+    }
+    if (result.error) throw result.error;
+    if (editing) {
+      const idx=dateCards.findIndex(c=>c.id===editingCardId);
+      if(idx!==-1) dateCards[idx]={...dateCards[idx],...fields};
+    } else dateCards.unshift({id:result.data.id,completed:false,...fields});
+    editingCardId=null;
+  } catch(e) { showErr('Could not save date plan: '+e.message); return; }
+  renderSavedCards();
+  selectedPlaces = [];
+  ['bTo','bFrom','bTime','bMeetup','bOutfit'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('bNote').value = '';
+  document.querySelectorAll('.outfit-tag').forEach(t => t.classList.remove('on'));
+  document.querySelectorAll('.place-card.selected').forEach(c => {
+    c.classList.remove('selected');
+    const btn = c.querySelector('.card-add-btn');
+    if (btn) btn.textContent = 'add to date';
+  });
+  closeBuilder();
+  updateFloatingBar();
+  showToast('date card saved ♡');
+  setTimeout(() => document.getElementById('savedSection').scrollIntoView({ behavior: 'smooth' }), 350);
+}
+
+function renderSavedCards() {
+  const section = document.getElementById('savedSection');
+  const grid = document.getElementById('dateCardsGrid');
+  section.classList.toggle('show', dateCards.length > 0);
+  grid.innerHTML = '';
+  dateCards.forEach(card => {
+    const el = document.createElement('div');
+    el.className = 'date-card-saved' + (card.completed ? ' completed' : '');
+    el.addEventListener('click', (e) => { e.stopPropagation(); openBuilderForEdit(card.id); });
+
+    const placeItems = card.places.map(p =>
+      `<div class="dc-place-item"><span class="dc-place-dot">●</span><span>${htmlSafe(p.name)}</span></div>`
+    ).join('');
+    const pillData = [card.meetup && `↑ ${card.meetup}`, card.outfit && `✦ ${card.outfit}`].filter(Boolean);
+    const pills = pillData.map(t => `<span class="dc-pill">${htmlSafe(t)}</span>`).join('');
+    const letterHeader = (card.to || card.from) ? `
+      <div class="dc-letter-header">
+        ${card.to   ? `<div class="dc-to"><span class="dc-field-label">To</span>${htmlSafe(card.to)}</div>` : ''}
+        ${card.from ? `<div class="dc-from"><span class="dc-field-label">From</span>${htmlSafe(card.from)}</div>` : ''}
+      </div>
+    ` : '';
+
+    el.innerHTML = `
+      ${card.completed ? '<div class="dc-star-badge">★</div>' : ''}
+      <div class="dc-label">date night plan</div>
+      ${letterHeader}
+      ${card.time ? `<div class="dc-time">${htmlSafe(card.time)}</div>` : ''}
+      <div class="dc-places">${placeItems}</div>
+      ${pills ? `<div class="dc-pills">${pills}</div>` : ''}
+      ${card.note ? `<div class="dc-note">"${htmlSafe(card.note)}"</div>` : ''}
+      <div class="dc-share-actions">
+        <button type="button" onclick="event.stopPropagation(); openCardShare(${JSON.stringify(card.id)}, 'calendar')">Google Calendar ↗</button>
+        <button type="button" onclick="event.stopPropagation(); openCardShare(${JSON.stringify(card.id)}, 'text')">text ♡</button>
+      </div>
+      <div class="dc-actions">
+        <button class="dc-wedidit-btn${card.completed ? ' done' : ''}"
+          onclick="toggleCompleted(${JSON.stringify(card.id)}); event.stopPropagation();">
+          ${card.completed ? '★ we did it!' : '☆ we did it!'}
+        </button>
+        <button class="dc-delete-action"
+          onclick="deleteCard(${JSON.stringify(card.id)}); event.stopPropagation();">delete</button>
+      </div>
+    `;
+    grid.appendChild(el);
+  });
+}
+
+let sharingCardId = null;
+// Make a plain text version of the plan for sharing.
+function dateCardText(card) {
+  return [
+    'date night ♡',
+    card.to ? 'To: ' + card.to : '',
+    card.from ? 'From: ' + card.from : '',
+    card.time ? 'When: ' + card.time : '',
+    ...card.places.map((place, i) => `${i + 1}. ${place.name}${place.addr ? ' — ' + place.addr : ''}`),
+    card.meetup ? 'Meetup: ' + card.meetup : '',
+    card.outfit ? 'Outfit: ' + card.outfit : '',
+    card.note || ''
+  ].filter(Boolean).join('\n');
+}
+function updateSmsLink() {
+  const isApple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  document.getElementById('smsLink').href = 'sms:' + (isApple ? '&' : '?') + 'body=' + encodeURIComponent(document.getElementById('dateMessage').value);
+}
+function openCardShare(id, mode) {
+  const card = dateCards.find(c => c.id === id);
+  if (!card) return;
+  sharingCardId = id;
+  const calendar = mode === 'calendar';
+  document.getElementById('shareTitle').textContent = calendar ? 'date & times' : 'send a little plan.';
+  document.getElementById('calendarForm').hidden = !calendar;
+  document.getElementById('textPanel').hidden = calendar;
+  if (calendar) {
+    document.getElementById('calendarForm').reset();
+    document.getElementById('calendarError').textContent = '';
+  } else {
+    document.getElementById('dateMessage').value = dateCardText(card);
+    document.getElementById('copyStatus').textContent = 'Choose a recipient in Messages. If your device can’t open Messages, copy and paste the text.';
+    updateSmsLink();
+  }
+  document.getElementById('shareDialog').showModal();
+}
+document.getElementById('dateMessage').addEventListener('input', updateSmsLink);
+document.getElementById('calendarDate').addEventListener('change', event => {
+  document.getElementById('calendarEndDate').value = event.target.value;
+});
+// Open a filled-in Calendar form. The user still has to save the event.
+function buildCalendarUrl(card, start, end) {
+  const stamp = date => date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+  const params = new URLSearchParams({
+    action:'TEMPLATE',
+    text: card.to ? 'Date night with ' + card.to : 'Date night ♡',
+    dates: stamp(start) + '/' + stamp(end),
+    details: dateCardText(card),
+    location: card.meetup || card.places.map(p => [p.name,p.addr].filter(Boolean).join(', ')).join('; ')
+  });
+  return 'https://calendar.google.com/calendar/render?' + params.toString();
+}
+document.getElementById('calendarForm').addEventListener('submit', event => {
+  event.preventDefault();
+  const card = dateCards.find(c => c.id === sharingCardId);
+  if (!card) return;
+  const start = new Date(document.getElementById('calendarDate').value + 'T' + document.getElementById('calendarStart').value);
+  const end = new Date(document.getElementById('calendarEndDate').value + 'T' + document.getElementById('calendarEnd').value);
+  if (!Number.isFinite(start.getTime()) || !Number.isFinite(end.getTime()) || end <= start) {
+    document.getElementById('calendarError').textContent = 'Choose an end date and time after the start.';
+    return;
+  }
+  document.getElementById('calendarError').textContent = '';
+  window.open(buildCalendarUrl(card,start,end), '_blank', 'noopener,noreferrer');
+});
+async function copyDateText() {
+  const field = document.getElementById('dateMessage');
+  try {
+    if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+    await navigator.clipboard.writeText(field.value);
+    document.getElementById('copyStatus').textContent = 'Copied ♡ Paste it into your conversation.';
+  } catch {
+    field.focus(); field.select();
+    document.getElementById('copyStatus').textContent = 'Text selected. Press Ctrl+C (or Command+C), or touch and hold to copy.';
+  }
+}
+
+async function toggleCompleted(id) {
+  const card = dateCards.find(c => c.id === id);
+  if (!card) return;
+  const next=!card.completed;
+  const {error}=await db.from('date_plans').update({completed:next}).eq('user_id',currentUser.id).eq('id',id);
+  if(error) return showErr('Could not update: '+error.message);
+  card.completed = next;
+  renderSavedCards();
+  showToast(card.completed ? 'we did it! ★' : 'marked as upcoming');
+}
+
+async function deleteCard(id) {
+  if (!currentUser) return;
+  const {error}=await db.from('date_plans').delete().eq('user_id',currentUser.id).eq('id',id);
+  if(error) return showErr('Could not delete: '+error.message);
+  dateCards = dateCards.filter(c => c.id !== id);
+  if (dateCards.length === 0) document.getElementById('savedSection').classList.remove('show');
+  else renderSavedCards();
+  showToast('removed');
+}
+
+function setLoading(on) {
+  document.getElementById('loading').classList.toggle('show', on);
+  document.getElementById('goBtn').disabled = on;
+}
+
+function showErr(msg) {
+  const el = document.getElementById('errMsg');
+  el.textContent = msg;
+  el.classList.add('show');
+}
+
+function clearErr() { document.getElementById('errMsg').classList.remove('show'); }
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+document.getElementById('searchInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); doSearch(); }
+});
+
+document.addEventListener('click', e => {
+  const builder = document.getElementById('dateBuilder');
+  if (!authDialog.open && builder.classList.contains('open') &&
+      !builder.contains(e.target) &&
+      !e.target.closest('.floating-bar')) {
+    closeBuilder();
+  }
+});
+
+// ---------------- SUPABASE AUTH ----------------
+let currentUser = null;
+let previouslyLoadedUser = null;
+let authMode = 'login';
+let authBusy = false;
+const authDialog = document.getElementById('authDialog');
+const $auth = id => document.getElementById(id);
+function showAuthMessage(message, isError = false) {
+  $auth('authMessage').textContent = message;
+  $auth('authMessage').style.color = isError ? 'var(--cherry)' : 'var(--espresso)';
+}
+function setAuthMode(mode) {
+  authMode = mode;
+  authDialog.setAttribute('aria-label', ({login:'Log in',signup:'Create account',reset:'Reset password',update:'Set new password',account:'Your account'})[mode]);
+  showAuthMessage('');
+  const account = mode === 'account', signup = mode === 'signup', update = mode === 'update', reset = mode === 'reset';
+  $auth('authForm').hidden = account;
+  $auth('accountPanel').hidden = !account;
+  $auth('authTabs').hidden = account || update;
+  $auth('nameField').hidden = !signup;
+  $auth('emailField').hidden = update;
+  $auth('emailInput').required = !update && !account;
+  $auth('passwordField').hidden = reset;
+  $auth('passwordInput').required = !reset && !account;
+  $auth('passwordInput').minLength = signup || update ? 8 : 1;
+  $auth('passwordInput').autocomplete = signup || update ? 'new-password' : 'current-password';
+  $auth('passwordInput').placeholder = signup ? 'make it a secret' : (update ? 'new secret' : 'shh');
+  $auth('passwordInput').value = '';
+  $auth('passwordInput').type = 'password';
+  $auth('showPassword').textContent = 'show';
+  $auth('showPassword').setAttribute('aria-pressed','false');
+  $auth('showPassword').setAttribute('aria-label','Show password');
+  $auth('confirmField').hidden = !(signup || update);
+  $auth('confirmInput').required = signup || update;
+  $auth('confirmInput').value = '';
+  $auth('loginTab').setAttribute('aria-pressed', mode === 'login');
+  $auth('signupTab').setAttribute('aria-pressed', signup);
+  $auth('authSubmit').textContent = ({login:'let me in →',signup:'create my account ♡',reset:'send reset link →',update:'save new password →'})[mode] || 'continue →';
+  $auth('accountEmail').textContent = currentUser?.email || '';
+}
+function openAuth(mode) {
+  setAuthMode(mode || (currentUser ? 'account' : 'login'));
+  if (!authDialog.open) authDialog.showModal();
+}
+function closeAuth() {
+  if (authBusy) return;
+  authDialog.close();
+  $auth('passwordInput').value = '';
+  $auth('confirmInput').value = '';
+}
+function togglePassword() {
+  const visible = $auth('passwordInput').type === 'password';
+  $auth('passwordInput').type = visible ? 'text' : 'password';
+  $auth('showPassword').textContent = visible ? 'hide' : 'show';
+  $auth('showPassword').setAttribute('aria-pressed', visible);
+  $auth('showPassword').setAttribute('aria-label', visible ? 'Hide password' : 'Show password');
+}
+function setAuthBusy(busy) {
+  authBusy = busy;
+  authDialog.querySelectorAll('button,input').forEach(el => el.disabled = busy);
+  $auth('authForm').setAttribute('aria-busy', busy);
+}
+// Clear the old account data if the signed-in user changes.
+function applySession(session) {
+  const nextUser = session?.user || null;
+  if (currentUser?.id && currentUser.id !== nextUser?.id) {
+    dateCards = []; favorites = []; selectedPlaces = []; editingCardId = null;
+    renderFavorites();
+    $auth('dateCardsGrid').replaceChildren();
+    $auth('savedSection').classList.remove('show');
+    ['bTo','bFrom','bTime','bMeetup','bOutfit','bNote'].forEach(id => $auth(id).value = '');
+    document.querySelectorAll('.place-card.selected').forEach(el => { el.classList.remove('selected'); el.querySelector('.card-add-btn').textContent = 'add to date'; });
+    document.querySelectorAll('.outfit-tag.on').forEach(el => el.classList.remove('on'));
+    closeBuilder(); updateFloatingBar();
+  }
+  currentUser = nextUser;
+  if (currentUser && currentUser.id !== previouslyLoadedUser) { previouslyLoadedUser=currentUser.id; loadUserData(); }
+  if (!currentUser) { previouslyLoadedUser=null; renderFavorites(); }
+  $auth('accountBtn').textContent = currentUser ? 'my account ♡' : 'log in ♡';
+  if (authDialog.open && authMode === 'account') setAuthMode(currentUser ? 'account' : 'login');
+}
+function authError(error) {
+  if (/rate|too many/i.test(error.message || '')) return 'Too many attempts for now. Please wait a little before trying again.';
+  if (/invalid login/i.test(error.message || '')) return 'That email and password don’t match. Try again, or reset your password.';
+  if (/email not confirmed/i.test(error.message || '')) return 'Check your inbox and confirm your email before logging in.';
+  if (/fetch|network/i.test(error.message || '')) return 'We couldn’t connect. Check your internet and try again.';
+  return error.message || 'Something went wrong. Please try again.';
+}
+function authRedirect() {
+  if (!['http:', 'https:'].includes(location.protocol)) throw new Error('Open this app with Live Server or your website URL so email links can bring you back here.');
+  return location.origin + location.pathname;
+}
+$auth('authForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  if (authBusy) return;
+  if (!db) return showAuthMessage('Login couldn’t load. Check your connection and refresh this page.', true);
+  const email = $auth('emailInput').value.trim(), password = $auth('passwordInput').value;
+  const mode = authMode;
+  if ((mode === 'signup' || mode === 'update') && password !== $auth('confirmInput').value) return showAuthMessage('Your passwords don’t match yet.', true);
+  setAuthBusy(true); showAuthMessage('one little moment…');
+  try {
+    let result;
+    if (mode === 'login') {
+      result = await db.auth.signInWithPassword({email,password});
+    } else if (mode === 'signup') {
+      result = await db.auth.signUp({email,password,options:{emailRedirectTo:authRedirect(),data:{display_name:$auth('nameInput').value.trim()}}});
+    } else if (mode === 'reset') {
+      result = await db.auth.resetPasswordForEmail(email,{redirectTo:authRedirect()});
+    } else if (mode === 'update') {
+      result = await db.auth.updateUser({password});
+    }
+    if (result.error) throw result.error;
+    if (mode === 'reset') showAuthMessage('If an account exists for that email, a reset link is on its way. Check your inbox and spam folder.');
+    else if (mode === 'signup' && !result.data.session) {
+      setAuthMode('login'); showAuthMessage('Check your inbox for a confirmation link. Once confirmed, come back and log in.');
+    } else {
+      if (result.data.session) applySession(result.data.session);
+      setAuthMode('account');
+      enterApp();
+      showToast(mode === 'update' ? 'password updated ♡' : 'you’re signed in ♡');
+    }
+  } catch(error) { showAuthMessage(authError(error),true); }
+  finally { setAuthBusy(false); }
+});
+async function signOut() {
+  if (authBusy || !db) return;
+  setAuthBusy(true);
+  try {
+    const {error} = await db.auth.signOut({scope:'local'});
+    if (error) throw error;
+    applySession(null); setAuthMode('login'); showAuthMessage('You’re logged out. See you soon ♡');
+  } catch(error) {
+    showAuthMessage(authError(error),true);
+  } finally { setAuthBusy(false); }
+}
+authDialog.addEventListener('cancel', event => {
+  event.preventDefault(); closeAuth();
+});
+if (db) {
+  db.auth.onAuthStateChange((event, session) => {
+    applySession(session);
+    if (event === 'PASSWORD_RECOVERY') { enterApp(); openAuth('update'); }
+  });
+} else { $auth('accountBtn').textContent = 'login unavailable'; }
+setAuthMode('login');
+// Supabase Dashboard → Authentication → URL Configuration:
+// Add the exact Live Server / deployed URL to Redirect URLs for confirmation and reset links.
+// Run date-night-supabase.sql once before testing favorites and saved plans.
+</script>
+</body>
+</html>
