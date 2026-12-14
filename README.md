@@ -78,7 +78,7 @@ Sharing currently works through SMS or copying the date text. There isn't a sepa
 
 ## The paper
 
-The LaTeX source is `document.tex`, the references are in `references.bib`, and all the figures are in `figures/`. The paper uses the Oxy comps style file, `oxycomps.sty`.
+The LaTeX source is `document.tex`, the references are in `references.bib`, and all the figures are in `screenshots/`. The paper uses the Oxy comps style file, `oxycomps.sty`.
 
 To compile it, open the paper files in Overleaf or run `make` with LaTeX, latexmk and Biber installed.
 

@@ -4,7 +4,7 @@ LATEX = latexmk -pdf --shell-escape
 
 default: document.pdf
 
-document.pdf: Makefile *.tex *.bib oxycomps.sty $(wildcard figures/*)
+document.pdf: Makefile *.tex *.bib oxycomps.sty $(wildcard screenshots/*)
 	$(LATEX) document
 
 clean:
