@@ -16,277 +16,292 @@
 
 % include metadata in the generated pdf file
 \pdfinfo{
-    /Title (The Occidental Computer Science Comprehensive Project: Goals, Timeline, Format, and Advice)
-    /Author (Justin Li)
+    /Title (Date Night: A Web Application for Simpler Date Planning)
+    /Author (Jane Chun)
 }
 
 % set the title and author information
-\title{The Occidental Computer Science Comprehensive Project: \\ Goals, Timeline, Format, and Advice}
-\author{Justin Li}
+\title{Date Night: A Web Application for Simpler Date Planning}
+\author{Jane Chun}
 \affiliation{Occidental College}
-\email{justinnhli@oxy.edu}
+\email{jchun3@oxy.edu}
 
 \begin{document}
-
 \maketitle
 
-\section{Introduction}
+\section{Problem Statement}
 
-This document serves describes the Oxy CS Comps process.
-The first section describes the timeline of comps, as well as the main requirements of a comps project.
-Since one of the main deliverable is a final paper, there is then an interlude on {\LaTeX}, which you will use to write the paper.
-This document then goes into the sections of that final paper and what is expected of it.
-We conclude with some miscellaneous tips for successfully completing comps.
+% This section should motivate why the project is interesting both to you and to the computer science community or the general public.
+% You should also justify the difficult of the project.
+% As a rough guideline, your project should be either narrow but deep in a subfield of CS, or broadly reaching across subfields without being too shallow.
+% It should be comparable to the amount of work/content in an upper-level elective.
 
-\section{Computer Science Comps}
+Have you ever seen a cute date spot on TikTok, taken a screenshot with every intention of going, only for it to get lost in the void of your camera roll? A person might start by looking at restaurants on Google Maps, check Yelp for reviews, send a few options over text, and eventually add the chosen activity to a calendar. By the time the plan is made, the information needed for it may be spread across several applications. Each of these tools is useful on its own, but they are not necessarily organized around the entire process of planning a date.
 
-Occidental's ``Comprehensive Requirement'' is a graduation requirement that serves two goals: ``to provide an opportunity for senior students to synthesize the essential[s] [...] of their academic field'', and ``to provide an opportunity for students to demonstrate competence in their field'' \cite{OccidentalComps}.
-For computer science, the breadth of the field means that comps leans heavily towards the second goal: most CS comps are large coding projects that showcase what a student has learned in their four years at Oxy.
-In that sense, a CS comps project is more like a Studio Arts comps project: you could draw from multiple subfields or focus on just one, but the essence is to take on a complex project of your choice while situating it within the methods of CS.
+I developed Date Night as a web application that brings together activity discovery, favorites, and scheduling. Rather than trying to create another database of restaurants or attractions, I wanted to focus on what happens between searching for an activity and deciding to do it. The user should be able to look for ideas, keep the ones they like, make a plan, and share it without having to start over at each stage. I originally started the project in Junior Seminar and continued developing it in Senior Seminar, with more attention given to making these different features work together.
 
-\subsection{Timeline}
+There is a difference between finding a popular place and finding a place that makes sense for a particular date. A restaurant may have great reviews but be too expensive, too far away, or unsuitable for the kind of atmosphere the users want. The same person may want a quiet coffee shop one day and something more active on another day. Research on context-aware recommendation describes this problem as one in which the situation surrounding a decision matters in addition to general preferences \cite{adomavicius2011}. For dates, that situation can include location, budget, available time, and the type of activity. A useful search tool needs to take these constraints seriously instead of assuming that every user is looking for the same experience.
 
-Since comps is a significant undertaking, the CS major curriculum has two courses to support comps projects.
-Most students will take CS Junior Seminar in the spring of their junior year, then take CS Senior Seminar in the fall of their senior year.
-One of the main goals of Junior Seminar is to prepare students for their comps project, including selecting a topic, exploring the literature, and writing a detailed proposal of what they will do.
-The entirety of Senior Seminar is dedicated to students completing their comps; however, it is necessary to separate the Senior Seminar course from the comps graduation requirement.
-Senior Seminar is a required course for the CS major, and it concludes at the end of the fall semester with a grade.
-Comps, on the other hand, is an Oxy graduation requirement, and concludes at the end of the senior year with either ``fail'', ``pass'', or ``pass with distinction'' \cite{OccidentalComps}.
-While the sole purpose of Senior Seminar is to support students working on comps, it is possible for a student to complete the \textit{course} without completing the \textit{graduation requirement}.
-This could occur, for example, if the student ran out of time to finish the project, but submitted all the assignments for Senior Seminar.
-In that case, the student will continue working in the spring senior semester to complete their comps, until they have a ``pass'' or ``pass with distinction'' result.
-A summary of this timeline can be found in Table \ref{tbl:timeline}.
+Planning a date also involves another person. Planning an activity together involves coordinating preferences and schedules, not just choosing a place individually. There is no universal definition of a good date, and not everyone has the same access to transportation, disposable income, or local businesses. I wanted the app to give people options without telling them what a date should look like. My goal was to reduce some of the organizational work while leaving the final decision with the user.
 
-\begin{table}
-    \footnotesize
-    \begin{tabular}{r|cl}
-        \textbf{Semester}       &  \textbf{Course}  &  \textbf{Deliverable(s)}          \\
-        \hline \\
-        \textbf{Junior Spring}  &  COMP 390         &  Comps proposal; Tutorial report  \\
-        \textbf{Summer}         &  -                &  Additional research              \\
-        \textbf{Senior Fall}    &  COMP 490         &  Comps final paper; Code repo     \\
-        \textbf{Senior Spring}  &  -                &  Revisions; Honors                \\
-    \end{tabular}
-    \caption{Timeline summary for comps.}
-    \label{tbl:timeline}
-\end{table}
+The research question for this project is: \textit{How can a centralized web application make discovering, saving, and organizing date activities easier while taking users' preferences into account?} My hypothesis was that combining those steps in one workflow would make the planning experience more convenient. I still needed a way to test whether the app was actually more convenient. A website with many features can still be more difficult to use than the separate tools it replaces. This is why the evaluation of Date Night focuses on both whether users can complete the intended tasks and whether they find those tasks useful and easy to understand.
 
-\subsection{Deliverables}
+\section{Technical Background}
 
-The two main deliverables for CS comps is the code from the project, submitted together with its documentation as a GitHub link, and a paper about the project.
-While the code component is straightforward and uncontroversial, some students may chafe against the idea of a paper.
-Contrary to popular believe, the job of a software engineer does not only involve writing code.
-It also requires a large amount of written communication, such as tickets for bugs reports, proposals for new features and why it will improve the product, comments on why a class is necessary or how a function works, and documentation of the system architecture.
-As software engineers rise from junior to senior positions, these responsibilities only increase.
-It is often lamented that not enough engineers know how to write \cite{Mei2018WhyDevelopersShould,Alton2020WhyEveryDeveloper}, which is why Google has created courses on technical writing \cite{GoogleTechnicalWriting}, and ``soft skills'' are routinely touted as necessary for software developers \cite{Indeed202111ImportantSoft}.
+% This section introduces the technical knowledge necessary to understand your project, including any terminology and algorithms.
+% You should assume that the reader is a CS undergraduate like yourself, but not necessarily familiar with AI/ML/HCI/apps/video games/etc.
 
-\begin{comment}
-    Why a paper?
-    Goals for the paper
-\end{comment}
+\subsection{Search and query interpretation}
 
-Given these goals, the final paper should be written for an advanced CS undergraduate: someone who has finished Math Foundations, Data Structures, and Computer Organization, but may not have taken the appropriate upper-level courses.
-The paper does not need to explain everything, but should provide enough relevant details so the average reader can understand your results; a walkthrough of the sections of the paper can be found in Section \ref{sec:paper}.
-The paper will be written in LaTeX, to make all final papers uniform in style and to allow for psuedocode and mathematical equations; a template will be provided and required.
-To ensure there is sufficient context and detail, the paper should be about six to ten full pages in length (excluding figures, tables, code, and references).
-The target audience for the paper is other computer science majors in their final year of college, but who may not have taken the same electives that you have.
-That is, you should assume that they have working knowledge of data structures, discrete math, and computer systems, but not necessarily any knowledge of artificial intelligence, machine learning, databases, or other more advanced topics.
+A search query is the information a user gives a system to describe what they are looking for. In a place search, the query could be a specific business name or a description such as ``a cozy cafe near Eagle Rock.'' The second example is harder to interpret because it contains an activity, a preference about the atmosphere, and a location. A place search system needs to determine which parts of that description should affect the results.
 
-The other major deliverable is the code, which should be made available on a public GitHub repository.
-Accompanying the code should be two pieces of documentation, both included in a \texttt{README.md}.
-First, there should be instructions for how to run the code, which should including how to find and install necessary software and packages, how to find and download relevant datasets, and what other requirements (hardware, spatial needs for VR, etc.) are needed.
-This should be written for an audience who is interested in reproducing your work and verifying your results.
-Second, there should be a brief overview of how the code is organized, including the major components that exist and the content and format of the data that is passed between them.
-This should be written for someone who is interested in extending your project --- say, by tweaking the parameters, or adding new functionality, or applying it to a new context.
+Query normalization means converting an input into a more consistent form before processing it. Converting letters to lowercase, for example, makes ``COFFEE'' and ``coffee'' equivalent for a search rule that does not depend on capitalization. This helps when people type the same request in different ways. Query expansion is a related idea: instead of searching only the original words, the system can use additional or alternative terms that better represent the intended meaning. Adding more words can help, but adding the wrong words can make the results worse.
 
-More details about both deliverables will be provided in the Junior and Seminar Seminars.
+A regular expression is a pattern used to identify text that matches a particular rule. A set of regular expressions can help identify groups of words referring to the same kind of activity, such as cafes, museums, or other date ideas. This approach is rule-based, meaning the relationship between an input and its interpretation is explicitly defined rather than learned from a training dataset. Rules make the interpretation relatively easy to explain, but their coverage is limited by the patterns that were included.
 
-\begin{comment}
-    something about non-code projects?
-\end{comment}
+Google Places provides a way to retrieve information about real businesses and attractions through an application programming interface (API). An API allows one system to request information or services from another system without having access to its internal implementation. Google's Text Search documentation describes how textual descriptions and location information can be used to find matching places \cite{places}. A place result can contain a name, address, rating, and other information, depending on which fields are available and requested. The application does not need to maintain its own list of every business in a city. However, it also cannot guarantee that a particular venue is listed or that every detail about it is current.
 
-\subsection{Selecting a Comps Project}
+\subsection{Context and recommendations}
 
-For many students, selecting a topics for comps is a major source of stress.
-While this is an important decision, it is also one for which you will receive a lot of support.
-Choosing a topic, together with ensuring that you have the relevant background and experience for the project, is a major component of Junior Seminar.
-There have also been students who change their project during Senior Seminar, and still finished their comps within the semester; although this is not recommended, this delayed timeline shows how much leeway there is for exploration and backpedaling.
+A recommendation system attempts to identify items that are likely to be relevant to a user. Some recommendation systems rely on previous ratings or behavior from many users, while others use information about the items themselves. Context-aware recommendation goes further by considering information such as where or when the item will be used \cite{adomavicius2011}. In this project, an item is a potential date activity or location.
 
-As a rough guide, comps projects should be equivalent to the work of an upper-level CS elective, and should either dive deeply but narrowly into a subfield of CS, or reach broadly across subfields or across disciplines without being too shallow.
-The only constraint on the topic is that CS+Math and CS+X students must select a project that fits within their theme, and should check with their academic advisor to make sure this is the case.
-Although double majors could do both comps on the same topic, they must have aspects that are unique to each major.
-For example, a cognitive science and computer science double major could do both projects around biologically plausible neural networks, but the cognitive science project might be about comparing its activity to real brains, while the CS project might instead focus on its algorithmic performance.
-We will spend more time on this in class, but you might consider the following prompts in brainstorming your project:
+Date Night uses the user's current request as its main source of context. The app does not currently learn a user's preferences over time. For example, a request for a museum near Pasadena can be interpreted using the activity and location in the request, even if the system has never seen that particular user before. Saving places does not automatically mean that the system has learned from them. To do that, the app would need to use saved places to influence future results.
 
-\begin{itemize}
-    \item What topics were you most interested in from your classes? What area of CS would you like to dive deeper into?
-    \item Alternately, what topic were you unable to take a class in (either due to full enrollments, or because Oxy doesn't offer it)?
-    \item What interdisciplinary topics or CS-adjacent topics would you like to explore?
-    \item What projects might be a good showcase of your abilities to potential employers in your desired field?
-\end{itemize}
+The order of results is also important. A ranked list is an ordering of items according to some measure of relevance. In practice, relevance may depend on more than one factor, and a highly rated business is not always the most suitable business. If a future version of Date Night were to rank places by several preferences, it could use a weighted score in which each criterion contributes a different amount. That would require clearly defined values for each criterion and a way to handle missing information. I did not implement that kind of ranking system in the current version.
 
-A list of past comps projects can be found online.\footnote{\url{https://www.oxy.edu/academics/areas-study/computer-science/past-senior-comps-projects}}
+\subsection{Persistent information and usability}
 
-\section{Interlude: Using \LaTeX}
+A planning application needs to retain information beyond the current search. A relational database stores information in tables whose rows can be connected through identifiers. In Date Night, favorites and date plans are associated with the account that owns them. A plan also contains a JSON object, a structured representation of its details, including an array of selected places. Authentication establishes the identity of the person using the application, while authorization controls which information they may access. The distinction matters because simply logging in does not prevent one user from reading another user's data unless access is also enforced \cite{supabaseRLS}.
 
-LaTeX (pronounced \textit{lah-teck} or \textit{lay-teck}), often stylized as {\LaTeX} and written as latex, is a document markup language and typesetting system.
-Building on the {\TeX} language created by Donald Knuth in 1978, LaTeX provides additional commands for common document needs such as sections, figures, and bibliographies.
-LaTeX is widely used in academia, especially in mathematical fields, due to how easy it is to write mathematical equations and its automatic management of references.
-Since it is a markup language, LaTeX source files are written in plain text, which also makes it compatible with version control systems like git.
+Usability refers to how well people can use a system to accomplish their goals. Nielsen discusses several aspects of usability, including ease of learning, efficiency, errors, and satisfaction \cite{nielsen1993}. These aspects measure different things. Someone might complete a task successfully and still find it frustrating. For Date Night, both behavior and feedback are needed to understand whether the interface is helping with planning.
 
-The most primitive syntax of LaTeX is the \textit{macro} or \textit{command}, which is always written with a backslash followed by the name of the command.
-The {\LaTeX} glyph, for example, can be created with the command \texttt{\textbackslash LaTeX}.
-Some commands take parameters, which are denoted in braces (e.g., \texttt{\textbackslash usepackage\{biblatex\}} will import the \texttt{biblatex} package), with some commands additionally accepting options in square brackets (e.g., \texttt{\textbackslash usepackage[style=numeric]\{biblatex\}}).
-The \texttt{\textbackslash begin} and \texttt{\textbackslash end} commands are special, as they indicate the start and end of an \textit{environment}.
-The content of a LaTeX document, for example, is surrounded by \texttt{\textbackslash begin\{document\}} and \texttt{\textbackslash end\{document\}}, indicating the text that should appear in the document.
+\section{Prior Work}
 
-\begin{figure}
+% This section describes of related and/or existing work.
+% This could be scientific or scholarly, but may also be a survey of existing products/games.
+% The goal of this section is to put your project in the context of what has already been done.
+
+\subsection{Existing tools for finding and organizing activities}
+
+Google Maps and Yelp are two examples of tools people can already use to find date locations. Google Maps allows users to search for businesses and keep lists of places they want to visit \cite{mapsLists}. Yelp provides search results for local businesses and uses information about the search to determine which results are relevant \cite{yelpSearch}. Both are useful for the discovery stage of date planning. Google Calendar, on the other hand, is designed around creating and organizing events rather than helping the user decide where to go \cite{calendar}.
+
+Date Night does not replace these services or claim that they lack planning features. In fact, the app depends on Google's place information. I wanted to see whether bringing these features together for date planning would make the process simpler. A broad search tool has to serve many different purposes, from looking for a grocery store to finding directions to a doctor's office. A date-planning interface can instead place discovery, saving, and scheduling next to each other and make their relationship clearer. The difference is in how the user plans the date, not in the quality of the business data itself.
+
+\subsection{Recommendation and decision-making}
+
+The work of Adomavicius and Tuzhilin on context-aware recommender systems is relevant because a recommendation may change when the user's situation changes \cite{adomavicius2011}. A person who has two hours and a limited budget will have different options from someone who can spend the entire day traveling around Los Angeles. For my project, it made sense to pay attention to the context supplied during a search rather than rely exclusively on historical activity.
+
+Another concern is the number of options presented to a user. Bollen et al. studied choice overload in recommender systems and examined how having many appealing alternatives can make the process of choosing more difficult \cite{bollen2010}. This is especially relevant to a project about planning dates because returning more results is not necessarily the same as being more helpful. A search that returns dozens of possibilities but does little to distinguish them may leave the user with most of the original work. Date Night attempts to address this through relevant searches and the ability to keep a smaller set of favorite places. The project does not experimentally establish an optimal number of results.
+
+These studies helped me think about two different parts of the app. Context helps a system identify which options might fit a situation, while choice overload concerns what happens when the user is presented with those options. The places shown to the user matter, but so does how they are displayed. This was a useful way to think about the scope of Date Night: the search needed to be relevant, but the remaining interface also needed to make it possible to act on the results.
+
+\subsection{Evaluating an interactive system}
+
+Nielsen's work on usability provides a basis for evaluating the interface instead of judging it solely by its functionality \cite{nielsen1993}. Brooke's System Usability Scale (SUS) is another example of a questionnaire developed to measure perceived usability \cite{brooke1996}. My submitted questionnaire includes both the ten standard SUS statements and five questions specific to Date Night, covering navigation, relevance, filters, saving or planning, and willingness to use the website. These two sets of questions serve different purposes: SUS measures overall perceived usability, while the project-specific questions help identify which parts of the app might need improvement.
+
+For a prototype like Date Night, this kind of testing can show which steps are confusing. It cannot establish that every future user would have the same experience. I used these ideas to distinguish feedback about the experience of planning from checks of whether the underlying features perform their intended actions.
+
+\section{Methods}
+
+% This section describes what exactly you will be working on.
+% What are you building? How will it combine/incorporate ideas from the literature? Be specific about what you will be doing: talk about the specific algorithm you will implement/use, the specific dataset/platform/API, and what the outcome of your project will look like.
+% All of these decisions should be justified as well.
+
+\subsection{Project scope and development}
+
+The project was a continuation of the Date Night application I began in Junior Seminar. I carried the basic concept of finding activities into Senior Seminar and worked on making the app into a more complete planning tool. My progress during the semester included fixing signup and login problems, addressing other bugs, and adding ways to put a plan on Google Calendar or share it by email. These additions were important because a list of suggestions is not yet a finished date plan. The intention was to make it possible to go from an idea to something that could actually be organized with another person.
+
+The app was developed using HTML, CSS, and JavaScript for its browser interface, Supabase for authentication and PostgreSQL data storage, and the Google Places API for searching real locations. The use of these tools allowed me to focus on the date-planning workflow instead of building a new business directory or authentication service. The app still depends on these external services. The organization of the project components is described in the Code Architecture Overview.
+
+One of my main design choices was to let people find places without having to plan a date right away. A user who is browsing may not know when they will go out or whom they will go with. Forcing them to fill out a calendar event as soon as they find a place would make casual browsing unnecessarily difficult. On the other hand, a list of favorites alone does not make a scheduled plan. By making discovery, saving, and planning distinct steps, the user can decide when they are ready to move forward.
+
+I also chose to keep the recommendation process relatively simple. A machine-learning recommender could potentially learn from a user's past decisions, but it would need useful interaction data and a method of evaluating whether the learned preferences are accurate. At the prototype stage, there was no established dataset of date preferences that I could rely on. A rule-based approach allowed me to focus on supporting requests that a user could express directly. The downside is that the rules will not recognize every way a person might describe an activity.
+
+Figure~\ref{fig:entry} shows the landing screen and the account dialog. I used a letter-inspired visual design for the app, while keeping the login fields separate from the activity search.
+
+% Screenshots of the application interface.
+\begin{figure}[!htbp]
     \centering
-    \includegraphics[width=.95\linewidth]{recursion.png}
-    \caption{
-        The current page of this paper, as an image.
-    }
-    \label{fig:first-page}
+
+    \includegraphics[width=.39\linewidth]{figures/cover.png}\hfill
+    \includegraphics[width=.57\linewidth]{figures/login.png}
+    \caption{Date Night's landing screen (left) and account login dialog (right).}
+    \label{fig:entry}
 \end{figure}
 
-Beyond the basic syntax, much of learning LaTeX is learning the different commands and environments that exist.
-For example, text can be made \textbf{bold} with \texttt{\textbackslash textbf}, \textit{italic} with \texttt{\textbackslash textit}, and \texttt{monospaced} with \texttt{\textbackslash texttt} (the \texttt{tt} stands for for ``teletype'').
-Single dollar signs denote inline equations, so \texttt{\$E = mc\textasciicircum 2\$} will be rendered as $E = mc^2$.
-Double dollar signs will render the equation in display mode, which we can see with the quadratic formula:
+\subsection{Activity discovery}
 
-$$\frac{{-b \pm \sqrt {b^2 - 4ac} }}{{2a}}$$
+A typical interaction begins with the user describing the kind of activity they are looking for. Date Night is designed to translate recognizable requests into a search for real places rather than generate imaginary suggestions. A request for a coffee date, for example, can be treated as a search for a cafe. A location provided by the user helps narrow the area in which relevant places should be found. I wanted people to be able to search the way they would normally describe a date idea.
 
-There are also a handful of common environments:
+The search needs to consider both the activity and any limits the user has. ``Museum'' describes a type of destination, whereas ``near Pasadena'' describes where the user wants the destination to be. Budget is another constraint, but it is more difficult to express accurately in a place search because the cost of an activity may depend on the number of people, the time of day, or what they order. A place labeled inexpensive might still exceed a particular user's budget. For that reason, the presence of a budget-related search option does not mean that every returned place satisfies a numerical spending limit.
 
-\begin{itemize}
-    \item \texttt{itemize} for bulletpoint lists
-    \item \texttt{enumerate} for numbered lists
-    \item \texttt{figure} for figures (see Figure \ref{fig:first-page})
-    \item \texttt{table} and \texttt{tabular} for tables (see Table \ref{tbl:timeline})
-    \item \texttt{lstlisting} for code listings (see Listing \ref{lst:python-hello-world})
-\end{itemize}
+A direct keyword search without any interpretation would be an alternative approach. It would have the benefit of preserving the user's wording and avoiding incorrect assumptions. However, an informal request may contain words that are more useful to a person than to a business search service. Interpreting recognizable activity terms offers a way to connect the user's description to the kind of information a place search is designed to retrieve. The search approach is consistent with the idea of using contextual information to guide recommendations \cite{adomavicius2011}, although it does not implement a full context-aware recommendation model.
 
-\begin{lstlisting}[
-    language=Python,
-    caption={Hello, World! in Python},
-    label={lst:python-hello-world},
-    float
-]
-def hello():
-    print('hello, world!')
-\end{lstlisting}
+There are also limitations to changing a query. The user's wording may be more specific than the rewritten request, and substituting a broader term can lose information. For example, looking for an animal-themed cafe is not necessarily equivalent to looking for a cafe in general. I wanted the search to keep specific details and the location instead of guessing what an unfamiliar request meant. The prototype's fallback to the original query is useful for requests that do not match a known activity category. It also gives users a way to search for something that was not anticipated when the rules were created.
 
-This covers the most frequently used commands, but as you might have already inferred, LaTeX is a vast and deep system, and can easily be overwhelming.
-We recommended reading through the \citetitle{Overleaf2021LearnLaTeXIn} tutorial \cite{Overleaf2021LearnLaTeXIn} and using the \citetitle{WikiBook2022LaTeX} \cite{WikiBook2022LaTeX} as reference.
-Beyond that, you should examine and play with the source of this document to gain working proficiency with LaTeX.
+An alternative would have been to use a large language model to interpret requests. That would provide more flexibility with free-form language, but would also introduce additional costs, latency, and the need to check the accuracy of the model's interpretation. A rule-based design has fewer moving parts and makes it possible to reason about what should happen for a given input. It does not solve all the problems of natural language understanding, and its usefulness depends on the kinds of searches the intended audience actually makes.
 
-One final note on writing in LaTeX.
-Since LaTeX is only a markup language, the source files must be compiled into a viewable form, most commonly into a PDF file.
-The source of this document is made up of several files, each with its own purpose:
-\begin{itemize}
-    \item \texttt{document.tex} - The main LaTeX file containing the contents of the document.
-    \item \texttt{oxycomps.sty} - A style file with settings for what the document should look like.
-    \item \texttt{references.bib} - A list of bibliography items.
-    \item Other files containing images, build instructions, etc.
-\end{itemize}
-Manual compilation of these files is somewhat esoteric, as it requires multiple uses of the \texttt{pdflatex} and \texttt{biblatex} commands.
-Instead, it is much easier to use tools such as \texttt{pdflatex} or \texttt{latexmk} (in the terminal) or Overleaf (online) for compilation.
-We have also provided a \texttt{Makefile} which will automatically update the document as necessary; the use of makefiles is beyond the scope of this document, but see \textcite{Lambert2021MakefileTutorial}.
+Figure~\ref{fig:search-interface} shows the search field, mood tags and location controls. Figure~\ref{fig:search-results} shows an example search for cat cafes, with business information and options to add a place to a plan or save it as a favorite.
 
-\begin{comment}
-No definition citations, unless the term itself is in dispute
-Separate problem background from technical background
-    Unclear if games and apps require much technical background
-    The general structure of the framework might be better suited for the Architecture Overview section
-        Eg. Flask uses decorators to associate functions with URLs
-        Eg. Unity has scripts associated with objects and specific triggers, such as walking into an area, pressing a button, etc.
-    Maybe a better name is "algorithmic background"?
-        Should explore what does and doesn't count
-            All ML counts
-            App and game frameworks do not
-        Framework vs. library?
-            I like the idea of [inversion of control](https://martinfowler.com/bliki/InversionOfControl.html), but that may be too abstract for students to understand
-        Heuristic: is understanding that system necessary to understand the results?
-            Ie. How Flask or Unity works doesn't influence whether the app/game is useful/fun/engaging
-            But how (say) linear regression works is highly relevant for why the results match/don't match the actual values
-\end{comment}
+\begin{figure}[!htbp]
+    \centering
 
-\section{The Oxy CS Comps Paper}
-\label{sec:paper}
+    \includegraphics[width=\linewidth]{figures/search-interface.png}
+    \caption{Search interface with a sample cat cafe query.}
+    \label{fig:search-interface}
+\end{figure}
 
-This section will walk through the different sections of the comps final paper.
-Note that your specific paper may not have all these sections; for example, it is common for app design projects to combine the methods and evaluation sections, to better match the iterative design process.
-Nonetheless, your paper should have all of the \textit{content} described here.
+\begin{figure}[!htbp]
+    \centering
 
-\subsection{Introduction and Problem Context}
+    \includegraphics[width=\linewidth]{figures/search-results.png}
+    \caption{Example cat cafe results with options to save a place or add it to a plan.}
+    \label{fig:search-results}
+\end{figure}
 
-This section should motivate why the project is interesting both to you and to the computer science community or the general public.
-You should also justify the difficult of the project.
-As a rough guideline, your project should be either narrow but deep in a subfield of CS, or broadly reaching across subfields without being too shallow.
-It should be comparable to the amount of work/content in an upper-level elective.
+\subsection{Saving and revisiting ideas}
 
-\subsection{Technical Background}
+Once the user finds a place, they may want to save it without committing to a date. The favorites feature addresses this part of the process. Rather than searching again every time they want to revisit an idea, a user can keep a collection of places they were interested in. This is particularly useful when a date is not being planned for the same day that the search takes place.
 
-This section introduces the technical knowledge necessary to understand your project, including any terminology and algorithms.
-You should assume that the reader is a CS undergraduate like yourself, but not necessarily familiar with AI/ML/HCI/apps/video games/etc.
+I wanted saved places to serve a different purpose from search history. Search history shows what a user looked for, including requests that may have returned nothing useful. A favorite represents a deliberate decision to retain a particular place. This distinction becomes important if personalization is added in the future, since a saved place might provide a stronger signal of interest than a search query alone. However, the same saved place could also be intended for someone else, so it would still be incorrect to interpret every favorite as a permanent preference.
 
-\subsection{Prior Work}
+Saving also changes the evaluation of the app. Search results only need to be visible during a session, while a favorite is expected to remain available when the user returns. A functional check therefore has to go beyond seeing a visual indication that the save button was pressed. It should include opening the saved list, checking that the correct place appears, and confirming that the state persists after a reload or a new login. If the app says a place was saved but it disappears after refreshing, the user has to find it again.
 
-This section describes of related and/or existing work.
-This could be scientific or scholarly, but may also be a survey of existing products/games.
-The goal of this section is to put your project in the context of what has already been done.
+\subsection{Creating, scheduling, and sharing plans}
 
-\subsection{Methods}
+A saved collection of places is helpful, but it does not contain all the information needed for a date. Once a user is ready to plan a date, they need to choose when to go and include any other details. Date Night includes saved plans and a way to add a plan to Google Calendar. The current version also includes a text-sharing action and a copy-text fallback so that a plan can be communicated to someone else. Email sharing was tested earlier but does not have its own button in the current version.
 
-This section describes what exactly you will be working on.
-What are you building? How will it combine/incorporate ideas from the literature? Be specific about what you will be doing: talk about the specific algorithm you will implement/use, the specific dataset/platform/API, and what the outcome of your project will look like.
-All of these decisions should be justified as well.
+These features were added to reduce the amount of information a user needs to copy between services. A calendar event is a familiar way to organize a commitment, so I did not see a reason to require users to use an entirely new scheduling system. The purpose of the calendar feature is to help transfer the planning decision into a tool the user may already use, not to replace all the features of Google Calendar \cite{calendar}. Similarly, sharing the formatted plan gives the user a way to communicate it without needing the other person to search for the same places separately.
 
-\subsection{Evaluation Metrics}
+The workflow still leaves the user in charge of making the final decision. Finding a place does not establish that the business has an available reservation, and opening a calendar event does not confirm that the other person will attend. The user may still need to check opening hours, make a reservation, arrange transportation, or discuss the plan. The app helps organize the date, but users still need to make those arrangements themselves.
 
-This section describes how you will evaluate your project.
-What will you be measuring, and how will you measure it?
-You might think about what would result in an F, a C, or an A for comps.
-Alternately, think about what are the minimal requirements for passing the class, what you might do if you had more time and resources, and what the best case scenario would be if everything went swimmingly.
+The date card in Figure~\ref{fig:planning} collects the selected places, date, time, meetup details, outfit preferences and a note. The saved card displays the plan in one place and provides calendar and postcard actions. The example card has its names obscured for privacy.
 
-\subsection{Results and Discussion}
+\begin{figure*}[!t]
+    \centering
 
-limitations
+    \includegraphics[width=.49\textwidth]{figures/date-builder.png}\hfill
+    \includegraphics[width=.48\textwidth]{figures/saved-card.png}
+    \caption{Date builder (left) and saved date card (right).}
+    \label{fig:planning}
+\end{figure*}
 
-\subsection{Ethical Considerations}
+\subsection{Usability study design}
 
-Are there any ethical concerns that might arise from your project?
-You might think about whether your project perpetuates societal inequity (or could be used by others to do so), whether the data/platforms you are using is collected with informed consent and free of bias, and whether you might be subject to technological solutionism instead of working support/better the public infrastructure.
-Include a discussion of how you plan to mitigate these issues in your project.
+My research proposal, titled Date Planning App, was approved by Occidental College's Human Subjects Research Review Committee (HSRRC) on November 16, 2026, under protocol FA26-46-CHU. My faculty supervisor was Professor Hector Camarillo Abad. The approved proposal was designed for approximately 15 college students aged 18 or older at Occidental College in Los Angeles. Students were to be recruited voluntarily from friends, acquaintances, and classmates, with signed informed consent before participation. The protocol specified written notes only, with no audio or video recording. The proposal anticipated completing the study by November 25, 2026. The proposal allocated about 45 minutes per session, while the submitted questionnaire describes a shorter session of 10--15 minutes. These were estimated session lengths. The approval documents do not show when testing actually took place or how many students completed it.
 
-\subsection{Timeline}
+I designed five scenarios for the questionnaire: planning a first date, finding an activity for a Friday evening with a \$50 budget for two and two hours available, finding a new anniversary activity, looking for a free or low-cost date, and making a plan with multiple stops. The questionnaire identifies the first-date, budget, and multiple-stop scenarios as the core tasks, with the other two available if time permits. Participants were to use made-up names and details in their plans and a test account if needed. Rather than telling them exactly which buttons to press, the scenarios describe what they are trying to accomplish. This would make it easier to notice which features are not obvious to someone using the website for the first time.
 
-A timeline of major milestones, with specific items to be completed by specific dates/months.
-Note that this timeline must start over the summer; otherwise you will unlikely have enough time to complete a project of the expected scope.
-As part of the discussion around your timeline, talk about what you already know that would help you with the project, and what you expect to have to learn to be successful.
-Include programming languages, technical concepts, as well as processes (e.g., user testing).
+The questionnaire starts with questions about how people find date ideas, their usual budget, preferred activities, travel distance, and the three factors they consider most important. After the tasks, it asks participants to rate navigation, relevance, filters, saving or planning, and willingness to use Date Night on a five-point agreement scale. It also includes the ten SUS questions and open-ended questions about what participants liked, found confusing, expected to find, or would change. I included both ratings and written feedback because a low rating might show that something was wrong, but a comment could explain what happened.
 
-\subsection{Replication Instructions}
+The main purpose of the planned study was to find problems in the prototype and figure out what to improve. This is different from a controlled experiment designed to establish that the application is faster than an alternative. Nielsen's distinction between aspects of usability helps explain why observing task completion and collecting opinions are both appropriate at this stage \cite{nielsen1993}. Without having people try the same tasks using other planning tools, I cannot say that Date Night saves time.
 
-This section will demonstrate that you have thought through the basics of how your code will work. You should include a diagram of the overall data flow of your program, including what the inputs and outputs of each component will be, and how they will be represented.
+\section{Evaluation Metrics}
 
-\subsection{Code Overview}
+% This section describes how you will evaluate your project.
+% What will you be measuring, and how will you measure it?
+% You might think about what would result in an F, a C, or an A for comps.
+% Alternately, think about what are the minimal requirements for passing the class, what you might do if you had more time and resources, and what the best case scenario would be if everything went swimmingly.
 
-\subsection{Appendices}
+\subsection{Functional and task-based evaluation}
 
-\section{Project-Specific Guidance}
+The first part of the evaluation is whether the major features work as intended. This includes finding places, accessing a user account, retaining saved places, creating a date plan, opening the calendar action, and initiating email sharing. Each of these features is part of planning a date. A failure at one stage can prevent the user from reaching the next, so reporting only whether the home page loads would provide very little information about the usability of the complete system.
 
-\subsection{Machine Learning}
+I would record whether a participant finished a task on their own, finished it with help, or did not finish it. An independent completion means that the participant reached the task's goal without being told how to do it. A completion with assistance means that the goal was reached but the participant needed a hint. An incomplete task means that the goal was not reached. To calculate the independent completion rate, I would divide the number of tasks finished without help by the number of valid attempts and multiply by 100. I would also keep track of which participants needed help, since finishing a task does not necessarily mean it was easy. If someone skipped a task, I would leave it out of the calculation. I do not have individual task completion records, so I cannot report a completion rate.
 
-\subsection{Mobile and Web Apps}
+The definition of success depends on the task. For activity discovery, success would mean finding at least one place that the participant considers suitable for the request, rather than simply returning a nonempty list. For saving, success requires that the saved item can be found again. For a sample plan, success involves keeping the correct activity and scheduling information together. Some problems only become clear after the user tries the next step.
 
-\subsection{Games and Experiences}
+Time on task would also be relevant to the hypothesis about convenience. A shorter time might indicate that the workflow requires fewer steps, but it could also mean that the participant chose the first result without considering other options. A better test would have participants try the same scenario in Date Night and another app. Some participants would start with Date Night and others would start with the alternative. I do not have results from this kind of timed comparison, so I cannot report how much time the app saves.
 
-\section{Tips and Advice}
+\subsection{Questionnaire ratings}
 
-\subsection{The Academic Voice}
+The prepared questionnaire uses a five-point response scale for several statements about the application. A higher response represents a more positive impression of the feature being rated. The purpose is to identify which aspects of the app appear easier to use and which aspects might require improvement. For example, a relatively low rating for filters could indicate that they were not useful, difficult to locate, or confusing to interpret. The number alone would not tell me which problem to fix.
 
-Although you may already have a lot of practice with college-level writing, the \cite{InkAndSwitch2022AcademishVoice}
+To calculate the average rating for each question, I would add up the ratings and divide by the number of people who answered that question. If someone skipped a question, I would leave that response out of the calculation. I would also report how many people chose each rating, since the average alone can hide differences in people's experiences.
+
+For willingness to use the app, I would report the proportion of respondents who select agree or strongly agree. This tells me whether someone would consider using the app, not whether they actually come back to it later. A high rating could reflect initial interest without establishing long-term use. The separate ten-item SUS section can be scored using Brooke's method \cite{brooke1996}: subtract one from the response to each odd-numbered statement, subtract each even-numbered response from five, sum the adjusted values, and multiply by 2.5. This produces a score between 0 and 100, not a percentage of tasks completed. Without completed SUS questionnaires, I cannot calculate a valid score. The five Date Night-specific items should be reported separately.
+
+\subsection{Planning preferences and qualitative feedback}
+
+The questions before testing ask what matters to people when they plan dates. Questions allowing multiple selections can be summarized by counting the number of people who select each factor. The counts should not be added together and interpreted as a number of participants, because one person may select both budget and location. A question about usual spending for two people can be summarized as a distribution of responses across the budget categories.
+
+Written comments can help explain the ratings. For example, if several people rate the search poorly, their explanations might reveal that the results were too far away or that the activity was misunderstood. Those two problems would require different improvements. Responses can be grouped by themes such as search relevance, navigation, filtering, favorites, and scheduling. I would group comments based on what people actually said. A common complaint in a small group does not necessarily mean most users would have the same problem.
+
+An alternative evaluation would involve a larger study and a controlled comparison with other tools. It would also be possible to evaluate search relevance using a fixed set of queries and independent judgments of the returned locations. Such an evaluation would separate the quality of the search from the ease of using the rest of the app. These approaches would provide stronger evidence for specific claims, but the prepared study is mainly intended to identify usability problems with the current prototype. A small study can help me decide what to improve, even if it cannot answer every question about the app.
+
+\section{Results and Discussion}
+
+% limitations
+
+\subsection{Prototype outcomes}
+
+The main product of the project is a browser-based prototype that combines activity search with saved places, plans, and actions for scheduling and sharing. In my earlier progress update, I documented work on signup and login issues, as well as the addition of Google Calendar and email sharing. These are features I worked on, not results from student testing. They show what I built, but not whether other people could use every feature successfully.
+
+Unlike a basic place search, Date Night lets users keep and organize places after the search is over. For example, someone looking for a cafe could discover an option, save it, and later include it in a date plan. The value of this interaction depends on all three steps being available and understandable. It would not be enough to demonstrate each feature separately if the user could not easily move between them.
+
+I tested the main features of the app and confirmed that signup and login, activity search, mood and activity filters, location-based search, and budget filters worked. I also tested saving favorites and confirmed that they remained saved after refreshing the page. Creating a date plan and opening the Google Calendar event also worked in my tests. Email sharing worked in an earlier test, but the supplied HTML version does not contain a dedicated email action. Text message sharing was not confirmed, so I am not counting it as a successful test. These checks show that the main features are functional, but they do not tell us how easily someone unfamiliar with the app can use them. I ran the application from Visual Studio Code and tested it in a browser on my laptop. I did not document the browser version or maintain a formal error log in the available evaluation records.
+
+\subsection{What the evaluation can establish}
+
+The presentation included an illustrative dataset of fifteen simulated questionnaire responses. In that example, location (12 out of 15), budget (10 out of 15), and atmosphere (7 out of 15) were the most frequently selected planning factors. Reviews received five selections, available time four, and activity type three. Food preferences, parking, unique experiences, and indoor or outdoor preferences received one each. Food or drinks was the most selected activity (13 out of 15), followed by interactive activities (9), outdoor activities (7), arts and culture (5), and other activities (1). Ten of the fifteen example budgets fell between \$25 and \$99 for two people. For willingness to use Date Night, six example responses strongly agreed, six agreed, two were neutral, and one disagreed. The positive response proportion was therefore 12 out of 15 (80\%). These figures demonstrate how the questionnaire could be summarized, but they are simulated rather than observations of actual participants. They do not establish that the app improves planning efficiency or that real users would adopt it. Figure~\ref{fig:simulated} visualizes these illustrative counts, including all six budget categories.
+
+% Simulated survey results from the poster
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=.95\textwidth]{figures/simulated-evaluation.pdf}
+    \caption{Example survey results based on 15 simulated responses, not actual participant data. Planning factors and activities allow multiple selections.}
+    \label{fig:simulated}
+\end{figure*}
+
+I do not have a verified set of completed questionnaires to report. Because of this, I cannot use the example numbers to confirm my hypothesis about the planning experience. Having working features does not necessarily mean people prefer using the app. I still need real user feedback to understand how people experience the app.
+
+Even with positive survey responses, I would still need to measure planning time to make a claim about efficiency. If a participant reports that the website is convenient, that is useful feedback about perceived convenience. It does not show that the person took fewer minutes, opened fewer applications, or made a better decision. A controlled comparison would be needed to make a stronger claim about efficiency. The distinction is consistent with Nielsen's separation of efficiency and subjective satisfaction \cite{nielsen1993}.
+
+\subsection{Search relevance and limitations of the approach}
+
+The rules make the search more predictable, but they also limit what the app can understand. A request containing a recognized activity term is relatively straightforward to interpret. A request involving multiple activities, unusual wording, or several constraints is harder. For example, someone might want both a cafe and a museum in the same area. Treating the request as a search for one category does not necessarily meet the user's original goal. It may be better for the app to return separate activity options or ask the user to clarify the request instead of assuming that one activity is sufficient.
+
+Another limitation is that the quality of the results depends in part on information supplied by the external place service. A search can be interpreted correctly and still return options the user does not consider appropriate. A result can have incomplete pricing information or be further away than the user is willing to travel. Even if the query includes the correct neighborhood, that does not establish that transportation is convenient. If someone gets a bad result, it might be because the search misunderstood them, the place information was incomplete, or the interface did not work the way they expected.
+
+The presentation of options is also relevant. If users have to scan a large number of similar results, the app may simply move the work of deciding from one platform to another. Bollen et al.'s work on choice overload suggests that this is worth evaluating directly \cite{bollen2010}. An improvement would be to display the most relevant information for comparing places and give the user clear ways to refine the options. More filters alone would not guarantee a better experience. If the controls are difficult to understand, the additional flexibility may create another source of confusion.
+
+\subsection{What I would change next}
+
+One of the first things I would improve is how the app handles budget, distance, and time. Budget, distance, and available time could affect which places are displayed or how they are ordered. For example, a search could distinguish between the cost category assigned to a single venue and a user's total budget for an outing. If an exact cost is unavailable, the interface should say so rather than present an estimate as a guarantee. A future ranking method could let users choose which constraints matter most to them instead of using the same fixed ranking for everyone.
+
+One suggestion I received from Professor Joel Walsh was to add a map that shows the locations included in a date plan. The user could enter a starting address and see the estimated travel time to the first location, as well as the distance and travel time between the other stops. Someone might find two places they really like, only to realize later that they are too far apart to visit on the same night. Having the locations on a map would make that easier to notice before finalizing the plan. I would also want the user to be able to choose how they are traveling, since driving and walking can give very different estimates. This is a proposed feature rather than something I have implemented or tested.
+
+I would also like to test whether adding personalization makes the search better. Saved favorites could potentially help the app learn what a person likes, but the number of saved places may be small and the user's current preferences could differ from their earlier ones. Context-aware recommendation provides a reason to keep the current situation important even when past preferences are available \cite{adomavicius2011}. An evaluation could compare results based only on the current request with results that also consider saved preferences. This would make it possible to see whether the added personalization actually improves relevance.
+
+Finally, I would run a comparative usability study once the basic workflow is stable. Participants could be given the same type of date-planning scenario using the prototype and using tools they already know. The evaluation could record task completion, time, number of problems encountered, and perceived effort. Returning participants after a period of time could also show whether favorites and saved plans remain useful beyond the first session. These tests would tell me more about whether the app actually makes planning easier.
+
+\section{Ethical Considerations}
+
+% Are there any ethical concerns that might arise from your project?
+% You might think about whether your project perpetuates societal inequity (or could be used by others to do so), whether the data/platforms you are using is collected with informed consent and free of bias, and whether you might be subject to technological solutionism instead of working support/better the public infrastructure.
+% Include a discussion of how you plan to mitigate these issues in your project.
+
+\subsection{Privacy and participant data}
+
+Although Date Night is not a dating service that matches strangers, the information involved in planning a date can still be personal. Saved places and schedules can reveal a person's interests, habits, and intended whereabouts. This is especially important if someone saves a home address or shares a plan that includes a particular time and location. The app should not require more personal information than is necessary for the features it provides. Users should be able to decide when to share a plan and with whom.
+
+Logging in is not enough to keep personal data private. The database also needs to limit which records each account can access. Supabase provides row-level security policies that can restrict access to individual database records \cite{supabaseRLS}. The supplied SQL defines policies intended to prevent one user from reading or changing another user's favorites and plans. I do not have records of separate tests for these security policies. A practical security evaluation would create two accounts and attempt to access or modify records belonging to the other account. Access credentials also need to be handled carefully when making the project source public.
+
+The HSRRC approved the research protocol on November 16, 2026 (FA26-46-CHU). It requires voluntary adult participation, signed consent, and written notes rather than recordings. The approved proposal limits access to research data to my faculty supervisor and me. It also specifies that consent forms are kept separately from feedback, electronic data is password-protected, and research records are transferred to the supervisor for secure retention for at least three years. Findings may be reported without identifying participants. The course requires raw data in the repository, but I would need to discuss this with Professor Abad first because of the approved privacy restrictions, even if the repository is private. The illustrative results presented here do not contain actual participant records.
+
+\subsection{Bias, affordability, and accessibility}
+
+Local search results may give some businesses more visibility than others. Some places are likely to have more reviews or more complete listings than others. Research on popularity bias in recommender systems shows that frequently recommended items may receive disproportionate exposure \cite{abdollahpouri2019}. While the cited work does not specifically evaluate Date Night or Google Places, it illustrates a risk that matters for an application relying on existing search results. Less prominent businesses could be harder to discover even if they would be a good fit for the user.
+
+Not everyone has the same budget, transportation options, relationship preferences, or accessibility needs. Someone without a car may not be able to visit a destination that looks nearby on a map. Another person may want to spend very little, or may need a venue with particular accessibility features. An app that mainly recommends expensive restaurants would make a narrower set of experiences visible. Allowing different activity types and spending preferences is one way to avoid forcing a single idea of what a date should be.
+
+Accessibility applies to the website itself as well as the locations it recommends. The Web Content Accessibility Guidelines provide criteria for making web content perceivable and operable by people with different needs \cite{wcag}. For Date Night, relevant checks would include keyboard navigation, readable contrast, descriptive controls, and understandable error messages. Information about venue accessibility may be incomplete and should be checked before relying on it. A website cannot assume that a venue is accessible simply because the available listing does not say otherwise. An accessible interface and more complete location information would both make the application useful to a wider audience.
+
+\section{Conclusion}
+
+The idea behind Date Night was to bring searching, saving places, and scheduling together so people could plan an outing in one place. The prototype combines these features and lets users search based on what they want for a particular date. During Senior Seminar, I focused on extending the earlier project so that users could move beyond discovery and organize or share a plan.
+
+The project does not establish that the application is faster or easier than existing tools without verified user-study results. The next steps are to collect and document verified usability outcomes, improve the handling of budget and location constraints, and evaluate whether additional personalization is helpful. The biggest lesson from the design is that the number of features is less important than whether a person can move from one step to the next without unnecessary work. That is the part of the original problem I would continue investigating.
 
 \printbibliography
 
@@ -294,71 +309,50 @@ Although you may already have a lot of practice with college-level writing, the 
 
 \clearpage
 
-\onecolumn
+\section{Replication Instructions}
 
-\section{Paper Rubric}
-\begin{landscape}\small
-\begin{longtable}{p{0.19\linewidth} | p{0.19\linewidth} | p{0.19\linewidth} | p{0.19\linewidth} | p{0.19\linewidth}}
-\textbf{CONTENT AREA}
-    & \textbf{Excellent}
-    & \textbf{Good}
-    & \textbf{Marginal}
-    & \textbf{Unacceptable} \\
-\toprule \endhead
-\textbf{Problem Statement} - What problem are you solving? Why is it important?
-    & \cellcolor{excellent} The problem to be solved is clearly stated, and its importance and value clearly laid out. All relevant societal context is discussed, as it relates to and will influence the project.
-    & \cellcolor{good} The problem to be solved is clearly stated, but its importance and value overstated. Most relevant societal context is discussed, but may need clarification on how it relates to or will influence the project.
-    & \cellcolor{marginal} The problem to be solved is only vaguely stated, and its importance and value overstated. Significant social context is missing, or the context does not readily relate to the project.
-    & \cellcolor{unacceptable} There is no clear problem to be solved, with minimal explanation of the importance/value of the project. Little to no societal context is presented. \\
-\midrule
-\textbf{Technical Background} - What does someone need to know to understand the problem?
-    & \cellcolor{excellent} All technical terms are defined as they are used and understandable for the average CS student. Relevant mathematical and algorithmic concepts are introduced and explained.
-    & \cellcolor{good} Most technical terms are defined as they are used, but may require additional study for the average CS student. Some relevant mathematical and algorithmic concepts are missing.
-    & \cellcolor{marginal} Most technical terms are defined, or include jargon not understandable by the average CS student. Many relevant mathematical and algorithmic concepts are missing.
-    & \cellcolor{unacceptable} The importance/value of the project is never explained. Many technical terms are undefined, or include jargon only the author understands. The necessary mathematical and algorithmic concepts are missing. \\
-\midrule
-\textbf{Prior Work} - How have other people solved similar problems? What inspirations are you drawing from?
-    & \cellcolor{excellent} All literature/prior work cited is relevant, and no relevant literature/work is missing. Papers are discussed in thematic groups, highlighting how they are connected. The discussion highlights how the literature influenced the project.
-    & \cellcolor{good} The majority of the literature cited is relevant, but may be missing important areas of review. Papers are discussed in thematic groups, but with missing connections. Irrelevant details may be included in the description and key contributions to the project may be missing.
-    & \cellcolor{marginal} Most of the literature/work cited is relevant, but many are not or may be missing. Papers are discussed in thematic groups, but with little or no connections. Descriptions include many irrelevant details, with unclear or missing contributions to the project.
-    & \cellcolor{unacceptable} Most of the literature/work cited is irrelevant to the project. Papers are discussed individually with minimal connections. Significant or foundational work in the area is not included. Descriptions include irrelevant details or incorrect claims. \\
-\midrule
-\textbf{Methods} - How did you go about solving the problem? What did you do?
-    & \cellcolor{excellent} The approach to the project is clearly laid out, and justified with respect to literature and the goals of the project. Intermediate decisions are explained and evidence for choosing between approaches presented. Prior and current work is clearly delineated.
-    & \cellcolor{good} The approach to the project is laid out and justified, with minor details missing. Intermediate decisions may be missing. Alternative approaches are listed, but not the evidence for rejecting them. Prior and current work is delineated, with some areas of confusion
-    & \cellcolor{marginal} The approach to the project is laid out, with insufficient detail. Intermediate decisions are not mentioned. The methods are only barely justified. No consideration to alternate approaches is given. The boundary between prior and current work is unclear.
-    & \cellcolor{unacceptable} No methods, or methods that do not correspond to what was actually done. Intermediate decisions are unexplained and inexplicable. Prior and current work is muddled, or work is overstated or plagiarized. \\
-\midrule
-\textbf{Evaluation Metrics} - How will we know that the problem has been solved?
-    & \cellcolor{excellent} The metrics used and method of collection are appropriate, clearly explained, and justified with respect to the literature and the problem to be solved. Other metrics and why they are not used are discussed.
-    & \cellcolor{good} The metrics used and method of collection are appropriate and clearly explained, although the justification may need work. Some other metrics are considered, but with weak reasons for not using them.
-    & \cellcolor{marginal} The metrics used and method of collection are marginally appropriate, but not clearly explained and with minimal justification. No other metrics were considered.
-    & \cellcolor{unacceptable} No metrics were given, or the specific method of calculation unclear. The metrics are not justified or do not match the goals of the project. \\
-\midrule
-\textbf{Results and Discussion} - Did you actually solve the problem? Why/Why not?
-    & \cellcolor{excellent} The stated metrics are used and the results explained with respect to the methods. Alternate explanations and caveats to the results are explored. The results are connected to the goals of the project.
-    & \cellcolor{good} The stated metrics are used and the results explained, although they may not be verified. Some caveats are listed, but alternate explanations are not considered. The results are connected to the goals of the project.
-    & \cellcolor{marginal} The stated metrics are used, but with no explanation of why those results occurred. Little to no caveats or alternate explanations are explored. The results have minimal connection to the goals of the project.
-    & \cellcolor{unacceptable} No results, or results that do not match the evaluation metrics or the project goals. \\
-\midrule
-\textbf{Ethical Considerations} - Why might people want to be careful about your project? What difficult decisions did you have to make?
-    & \cellcolor{excellent} The project is considered both in its complete technological and societal context. Issues of bias and diversity are explored in detail, and potential contributions to global and local inequity examined. Relevant literature is cited.
-    & \cellcolor{good} Both technological and societal context of the project is explored, although some considerations may be missing. Issues of bias and diversity are explored, as are potential contributions to global and local inequity. Little to no relevant literature is cited.
-    & \cellcolor{marginal} Only one of technological or societal context is considered, in insufficient detail. Issues of bias and diversity are explored in brief, as are contributions to global/local inequity. No relevant literature is cited. 
-    & \cellcolor{unacceptable} Ethical considerations are non existent or perfunctory. Issues of bias and diversity are glossed over or ignored, as are potential contributions to global and local inequity. Little to no relevant literature is cited. \\
-\midrule
-\textbf{Replication Instructions} - How would someone else use your project? (this should be an appendix to your paper; this does not count towards your page requirement/limit)
-    & \cellcolor{excellent} All software used by the project is listed, with instructions that successfully allow another CS student to execute it. Particular attention is paid to future-proving the instructions (eg. package version, VMs, etc.)
-    & \cellcolor{good} All software used by the project is listed, with instructions that successfully allow another CS student to execute it. Reproduction may require additional steps (eg. unguided installation of software).
-    & \cellcolor{marginal} Some software or steps for reproducing the project are missing or incorrect, requiring minor fixes. Reproduction may require additional steps (eg. unguided installation of software).
-    & \cellcolor{unacceptable} Some software or steps for reproducing the project are missing or incorrect, requiring major fixes or debugging. Additional requirements may be missing entirely and uninferable from what is provided. \\
-\midrule
-\textbf{Code Architecture Overview} - How would someone else extend your project? (this should be an appendix to your paper; this does not count towards your page requirement/limit)
-    & \cellcolor{excellent} The organization of the code is clearly laid out/diagrammed, with justification. Another developer could use the overview to extend or debug the project.
-    & \cellcolor{good} The organization of the code with incomplete justification. Another developer could discuss the merits of the code, but not contribute.
-    & \cellcolor{marginal} Boundaries between project components are awkward. The text is descriptive of the organization but does not aid understanding. Another developer will have trouble understanding the code.
-    & \cellcolor{unacceptable} Boundaries between project components are bizarre or non-existent. Another developer is better off starting from scratch. \\
-\end{longtable}
-\end{landscape}
+% This section will demonstrate that you have thought through the basics of how your code will work. You should include a diagram of the overall data flow of your program, including what the inputs and outputs of each component will be, and how they will be represented.
+
+The application requires its source files, a modern web browser, a configured Supabase project, and access to the Google Maps Platform Places service. These are the setup steps for running the app. They still need to be tested from a fresh copy of the project. The paper and application source are available at \url{https://github.com/janemeoww/senior-comps-paper}. The README in the repository also explains how to set up and run the application.
+
+\begin{enumerate}
+\item Download or clone the GitHub repository above. The application file, \texttt{datenight.html}, contains the HTML, CSS, and JavaScript together. The repository also includes \texttt{README.md} and \texttt{date-night-supabase.sql}.
+\item Create a Supabase project. Open the SQL Editor, select New query, and run the supplied \texttt{date-night-supabase.sql} once in a fresh project. This creates the favorites and date plans tables and their owner-only row-level security policies. Enable email/password authentication; configure email confirmation according to the requirements of the test environment. Under Authentication, URL Configuration, add the exact local or deployed URL to the permitted redirect URLs for password recovery and confirmation links.
+\item Enable Places API (New) in a Google Cloud project with billing configured. In a local copy of the HTML set \texttt{SUPABASE\_URL}, \texttt{SUPABASE\_KEY} (the public client key), and \texttt{API\_KEY} (the Google Places API key). Use appropriately restricted test credentials; never insert a Supabase service-role key. Do not publish unrestricted Google credentials.
+\item Serve the HTML over HTTP, for example by running \texttt{python -m http.server 8000} in its directory with Python 3 installed. Then open \url{http://localhost:8000/datenight.html} in a modern browser. Alternatively, use the Live Server extension in VS Code. The source loads Supabase JavaScript version 2 from a CDN and requires internet access; the exact minor version is not pinned.
+\item Search for a date activity in a specified area, save a result, reload the page, and check the saved list. Create a sample plan and open its calendar action using nonpersonal test data. Try the text-sharing action on a compatible device. Record any failures and the browser version.
+
+\end{enumerate}
+
+To compile this paper, keep \texttt{document.tex}, \texttt{references.bib}, and \texttt{oxycomps.sty} together in the same directory, including the \texttt{figures/} subdirectory and its image files. Run \texttt{pdflatex document}, \texttt{biber document}, and \texttt{pdflatex document} twice more, or upload the source files to Overleaf and select \texttt{document.tex} as the main document. The application itself is not required to compile the paper.
+
+\section{Code Architecture Overview}
+
+The application is organized as a single HTML document containing the page structure, CSS styles, and JavaScript. The main components are the search interface, search interpretation, Google Places requests, user authentication and storage, the date card, and calendar and text sharing. Figure~\ref{fig:architecture} shows the main flow of information between these components. Although the components are in one file, they have different responsibilities.
+
+\begin{figure}[ht]
+\centering
+\setlength{\fboxsep}{5pt}
+\small
+\begin{tabular}{c}
+\fbox{User interface: query, favorites, plan}\\[3pt]
+$\downarrow$ \hspace{1.1cm} $\updownarrow$ \\[3pt]
+\fbox{Search intent} \quad \fbox{Account / data layer}\\[3pt]
+$\downarrow$ \hspace{1.1cm} $\updownarrow$ \\[3pt]
+\fbox{Google Places} \quad \fbox{Supabase / PostgreSQL}\\[3pt]
+$\downarrow$ \hspace{1.1cm} $\updownarrow$ \\[3pt]
+\fbox{Result cards} \quad \fbox{Saved plans}\\[3pt]
+\hfill $\downarrow$ \hspace{1cm} \\[3pt]
+\hfill \fbox{Calendar / text} \\
+\end{tabular}
+\caption{Date Night architecture and main data flow.}
+\label{fig:architecture}
+\end{figure}
+
+The function \texttt{buildSearchIntent(rawInput)} lowercases the input, splits it at commas, and checks the first part against an ordered set of activity keyword groups. Regular expressions with letter-boundary checks avoid matching a keyword inside an unrelated word. The first matching group provides an expanded query, with nonmatching additional comma-separated terms appended. If no group matches, the original input is returned. Although the intent object includes suggested place types, \texttt{fetchPlaces} does not send those types as API filters. Instead, it appends the location and budget-related words to the text query and sends it to the Google Places Text Search endpoint. The response includes place IDs, names, addresses, ratings, price levels, photos, and website URLs when available. \texttt{doSearch} includes special retries and name filtering for rabbit or bunny cafes; \texttt{loadMore} uses the next-page token, and \texttt{renderResults} displays the results. Budget terms influence search relevance rather than enforcing a fixed dollar amount.
+
+The SQL file creates two tables used by this version of the app. The \texttt{favorites} table stores the authenticated user's UUID, a text place ID, name, address, and creation time. Its composite primary key consists of the user ID and place ID, so the same place cannot be saved twice by one account. The \texttt{date\_plans} table stores a UUID primary key, the owner's UUID, a JSONB details object, a completion flag, and a creation timestamp. The details object contains the selected places, sender and recipient, time, meetup, outfit, and note. Both tables reference Supabase's authentication users, with cascading deletion and row-level security policies that compare the authenticated user ID to the row's owner. An index on owner and creation time supports retrieving a user's plans. This matches the database queries in the HTML.
+
+The authentication component uses Supabase's browser client and observes session changes through \texttt{onAuthStateChange}. The function \texttt{loadUserData} retrieves favorites and plans for the signed-in account. \texttt{toggleFavorite} adds or removes a saved location, while \texttt{saveCard} inserts a new plan or updates an existing one. \texttt{toggleCompleted} and \texttt{deleteCard} update or remove plans. The functions \texttt{dateCardText} and \texttt{buildCalendarUrl} format a saved plan into text and a prefilled Google Calendar event URL. This opens a calendar form rather than writing directly to a user's calendar through an authenticated Calendar API. The current version includes a device-specific SMS link and a copy-text fallback, but does not contain a dedicated email-sharing function. Earlier email-sharing functionality was reported separately and is not verified in this source. A developer extending the app can locate these functions in the script at the end of the HTML file.
 
 \end{document}
