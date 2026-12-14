@@ -68,7 +68,11 @@ A good first search is "cat cafe" in Los Angeles (naturally).
 5. Open Google Calendar from the card and check the event information.
 6. Try sending the plan by SMS or copying the text.
 
-The JavaScript syntax and browser checks passed using sample API responses. I checked the startup without credentials, search and budget keywords, result cards, loading a mock signed-in session, saving a favorite, creating a date card, and generating a calendar link. These checks use mock responses, not a live Supabase or Google Places project. Live login, database persistence, and actual place results still need to be tested with working credentials.
+### Testing
+
+During development, I manually tested signup and login, activity search, mood and activity filters, location and budget-related searches, saving favorites across a page refresh, creating a date plan, and opening a prefilled Google Calendar event. These are the development checks described in the paper. The budget control influences the search query rather than enforcing an exact spending limit. Email sharing was tested in an earlier version; SMS delivery in the current version has not been confirmed.
+
+Separately, JavaScript syntax and browser checks passed with sample API responses, covering startup without credentials, search and budget keywords, result cards, a mock signed-in session, favorites, date cards, and calendar links. These checks did not use live Supabase or Google Places services. A fresh installation should still be tested with working credentials to verify live login, database persistence, and place results. The development and mock checks are not a measure of participant task completion or a controlled comparison with other planning tools.
 
 ## Things I'd like to add
 
