@@ -1,5 +1,5 @@
 # output files
-*.pdf
+/document.pdf
 
 # archive files
 *.zip
