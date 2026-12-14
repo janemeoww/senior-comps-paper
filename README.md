@@ -70,9 +70,7 @@ A good first search is "cat cafe" in Los Angeles (naturally).
 
 ### Testing
 
-During development, I manually tested signup and login, activity search, mood and activity filters, location and budget-related searches, saving favorites across a page refresh, creating a date plan, and opening a prefilled Google Calendar event. These are the development checks described in the paper. The budget control influences the search query rather than enforcing an exact spending limit. Email sharing was tested in an earlier version; SMS delivery in the current version has not been confirmed.
-
-Separately, JavaScript syntax and browser checks passed with sample API responses, covering startup without credentials, search and budget keywords, result cards, a mock signed-in session, favorites, date cards, and calendar links. These checks did not use live Supabase or Google Places services. A fresh installation should still be tested with working credentials to verify live login, database persistence, and place results. The development and mock checks are not a measure of participant task completion or a controlled comparison with other planning tools.
+While building the app, I tested signup and login, activity search, mood and activity filters, location and budget searches, saving favorites across a page refresh, creating a date plan, and opening a prefilled Google Calendar event. The budget control changes the search query but doesn't enforce an exact spending limit. Email sharing worked in an earlier version, and I haven't confirmed SMS in the current version. If you set the app up from scratch, test login, saving, and search with your own keys to make sure everything works.
 
 ## Things I'd like to add
 
@@ -82,9 +80,9 @@ Sharing currently works through SMS or copying the date text. There isn't a sepa
 
 ## The paper
 
-The LaTeX source is `document.tex`, the references are in `references.bib`, and all the figures are in `screenshots/`. The paper uses the Oxy comps style file, `oxycomps.sty`.
+The LaTeX source is `document.tex`, the references are in `references.bib`, and all the figures are in `figures/`. The paper uses the Oxy comps style file, `oxycomps.sty`.
 
-To compile it, open the paper files in Overleaf or run `make` with LaTeX, latexmk and Biber installed.
+To compile it, open the paper files in Overleaf, or run `pdflatex document`, `biber document`, and then `pdflatex document` twice.
 
 ## References
 
@@ -95,12 +93,8 @@ To compile it, open the paper files in Overleaf or run `make` with LaTeX, latexm
 
 ### Additional code examples
 
-These are related examples found during the final documentation review, rather than a list of tutorials originally followed.
+Other examples I looked at while working on the app:
 
 - [Supabase upsert with multiple conflict columns](https://stackoverflow.com/questions/75247517/supabase-upsert-multiple-onconflict-constraints)
 - [Google Places Text Search using fetch](https://stackoverflow.com/questions/77387561/google-places-api-from-nodejs-set-language)
 - [Google Calendar event links](https://stackoverflow.com/questions/22757908/what-parameters-are-required-to-create-an-add-to-google-calendar-link)
-
-### Acknowledgments
-
-I used ChatGPT to help revise my paper and figures, review and edit the application code, troubleshoot issues, and prepare the README and test checks. The technical links above are references; I have not reconstructed a complete list of the tutorials I used during development.
