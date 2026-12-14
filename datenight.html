@@ -1670,13 +1670,14 @@ const SUPABASE_URL = 'YOUR_SUPABASE_PROJECT_URL';
 const SUPABASE_KEY = 'YOUR_SUPABASE_PUBLISHABLE_KEY';
 // Keep the login session after a page refresh.
 // Confirmation and password reset links can also restore a session.
-const db = window.supabase?.createClient(SUPABASE_URL, SUPABASE_KEY, {
+const hasSupabaseConfig = /^https?:\/\//i.test(SUPABASE_URL) && SUPABASE_KEY !== 'YOUR_SUPABASE_PUBLISHABLE_KEY';
+const db = hasSupabaseConfig ? window.supabase?.createClient(SUPABASE_URL, SUPABASE_KEY, {
   auth: {
     persistSession: true,
     autoRefreshToken: true,
     detectSessionInUrl: true
   }
-});
+}) : null;
 
 // Use a restricted Places key for local testing. Do not commit a real key.
 const API_KEY = 'YOUR_GOOGLE_PLACES_API_KEY';
@@ -1791,6 +1792,7 @@ async function doSearch() {
   const loc = document.getElementById('locInput').value.trim();
   if (!raw) return showErr('what are you in the mood for?');
   if (!loc) return showErr('where are you?');
+  if (API_KEY === 'YOUR_GOOGLE_PLACES_API_KEY') return showErr('Add your Google Places API key to datenight.html first.');
   clearErr();
   setLoading(true);
   document.getElementById('placesGrid').innerHTML = '';

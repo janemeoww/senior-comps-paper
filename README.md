@@ -68,7 +68,7 @@ A good first search is "cat cafe" in Los Angeles (naturally).
 5. Open Google Calendar from the card and check the event information.
 6. Try sending the plan by SMS or copying the text.
 
-The JavaScript syntax and separate search and calendar function checks passed for this submission copy. The live Supabase and Google Places connections still need to be checked with configured credentials.
+The JavaScript syntax and browser checks passed using sample API responses. I checked the startup without credentials, search and budget keywords, result cards, loading a mock signed-in session, saving a favorite, creating a date card, and generating a calendar link. These checks use mock responses, not a live Supabase or Google Places project. Live login, database persistence, and actual place results still need to be tested with working credentials.
 
 ## Things I'd like to add
 
@@ -97,4 +97,6 @@ These are related examples found during the final documentation review, rather t
 - [Google Places Text Search using fetch](https://stackoverflow.com/questions/77387561/google-places-api-from-nodejs-set-language)
 - [Google Calendar event links](https://stackoverflow.com/questions/22757908/what-parameters-are-required-to-create-an-add-to-google-calendar-link)
 
-Before submitting, add any other tutorials actually used and complete the course's required AI-use acknowledgments.
+### Acknowledgments
+
+I used ChatGPT to help revise my paper and figures, review and edit the application code, troubleshoot issues, and prepare the README and test checks. The technical links above are references; I have not reconstructed a complete list of the tutorials I used during development.
